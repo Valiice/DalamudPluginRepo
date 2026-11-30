@@ -295,6 +295,9 @@ def update_plugin_stats(plugin: dict, owner: str, repo: str, kamori_counts: dict
         response = requests.get(all_releases_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
         if response.status_code == 200:
             all_releases = response.json()
+            if not all_releases:
+                print(f"  No releases returned for {internal_name}, keeping old stats")
+                return False
 
             # Calculate total downloads
             total_downloads = sum(
