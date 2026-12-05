@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific",
-    "Changelog": "- Overhaul UI: card look, draggable config tabs, stable config ids\n- Keep a nearby player's song stable across cycling title phases\n- Replace Rainbow Mode colour cycling with Honorific's rainbow gradient\n- Update Scriban to 7.6.1 and test packages\n- Show real song progress in Live Preview and keep ProgressMs within the track length\n- Add Activity.ProgressMs template variable for the song's playback position",
+    "Changelog": "- Redesigned config and Nearby windows with a cleaner card look\n- Config tabs can be dragged left and right to reorder them, and the order is saved\n- New Activity.ProgressMs template variable for the song's playback position, and the Live Preview now shows real song progress. Thanks to pearstopher for contributing this\n- The Nearby list shows a player's song the same way through every phase of a cycling title\n- Queueing from Nearby no longer mixes the previous song with the new one after a song change\n- Players who are no longer nearby are greyed out in the Nearby list\n- Configuration issues are shown as a single pill next to Enabled, so the window no longer jumps around\n- Renaming the active config keeps it active, and configs with the same name no longer get confused\n- Rainbow Mode now uses Honorific's own rainbow gradient\n- New Debug trace option in the Account tab for troubleshooting, off by default",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
