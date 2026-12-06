@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12659,
+    "DownloadCount": 12660,
     "LastUpdate": 1777552378
   },
   {
@@ -445,7 +445,7 @@
     "Author": "Vali",
     "Name": "Smart Expert Delivery",
     "InternalName": "SmartExpertDelivery",
-    "AssemblyVersion": "1.4.0.0",
+    "AssemblyVersion": "1.4.1.0",
     "Description": "Adds a Deliver button to the Grand Company Expert Delivery window. It hands in your gear but keeps what a lower level job can still use, and optionally tomestone gear, melded gear and gear set pieces. Settings: /sed",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/SmartExpertDelivery",
@@ -461,16 +461,16 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Expert delivery that keeps the gear you still need.",
-    "Changelog": "- Add exchange gear rule, rules window, filters and item pins\n",
+    "Changelog": "- Write the trace log only for dev builds\n",
     "ImageUrls": [],
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.0/SmartExpertDelivery.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.1/SmartExpertDelivery.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.0/SmartExpertDelivery.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.0/SmartExpertDelivery.zip",
+    "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.1/SmartExpertDelivery.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.1/SmartExpertDelivery.zip",
     "DownloadCount": 44,
-    "LastUpdate": 1796596412
+    "LastUpdate": 1796596907
   },
   {
     "Author": "Vali",
