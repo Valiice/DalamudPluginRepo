@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.19.0/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.19.0/SpotifyHonorific.zip",
-    "DownloadCount": 20538,
+    "DownloadCount": 20617,
     "LastUpdate": 1796514648
   },
   {
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.3.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.3.0/DiscordChatWebhook.zip",
-    "DownloadCount": 261,
+    "DownloadCount": 262,
     "LastUpdate": 1796008963
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12686,
+    "DownloadCount": 12701,
     "LastUpdate": 1777552378
   },
   {
@@ -224,7 +224,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1795647588,
     "ImageUrls": [],
-    "DownloadCount": 126
+    "DownloadCount": 127
   },
   {
     "Author": "Vali",
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.0.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.0.0/Culprit.zip",
-    "DownloadCount": 174,
+    "DownloadCount": 176,
     "LastUpdate": 1790812937
   },
   {
@@ -375,7 +375,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
-    "DownloadCount": 48,
+    "DownloadCount": 50,
     "LastUpdate": 1791587923
   },
   {
@@ -407,7 +407,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
-    "DownloadCount": 43,
+    "DownloadCount": 44,
     "LastUpdate": 1795134803
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 32,
+    "DownloadCount": 33,
     "LastUpdate": 1795106430
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.3/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.3/SmartExpertDelivery.zip",
-    "DownloadCount": 67,
+    "DownloadCount": 70,
     "LastUpdate": 1796664151
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.0.1/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.0.1/DupeFinder.zip",
-    "DownloadCount": 31,
+    "DownloadCount": 32,
     "LastUpdate": 1795860943
   }
 ]
