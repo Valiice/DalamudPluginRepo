@@ -502,5 +502,36 @@
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.0.1/DupeFinder.zip",
     "DownloadCount": 37,
     "LastUpdate": 1795860943
+  },
+  {
+    "Author": "Vali",
+    "Name": "RollCall",
+    "InternalName": "RollCall",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Shows the loot timer and who has not rolled or passed yet. Opens with the loot window and at the end of a duty while you wait on others. /rollcall shows or hides it.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Valiice/RollCall",
+    "Tags": [
+      "loot",
+      "roll",
+      "alliance",
+      "raid"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "See who has not rolled on loot yet.",
+    "Changelog": "- Add RollCall plugin",
+    "ImageUrls": [],
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/Valiice/RollCall/releases/download/v1.0.0/RollCall.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.0.0/RollCall.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.0.0/RollCall.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1797084898
   }
 ]
