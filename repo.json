@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.1/SpotifyHonorific.zip",
-    "DownloadCount": 21243,
+    "DownloadCount": 21433,
     "LastUpdate": 1797136133
   },
   {
@@ -61,7 +61,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/LootTracker/releases/download/v1.0.0/DropLogger.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/LootTracker/releases/download/v1.0.0/DropLogger.zip",
-    "DownloadCount": 24,
+    "DownloadCount": 26,
     "LastUpdate": 1763714462
   },
   {
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.3.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.3.0/DiscordChatWebhook.zip",
-    "DownloadCount": 265,
+    "DownloadCount": 267,
     "LastUpdate": 1796008963
   },
   {
@@ -115,7 +115,7 @@
     "CanUnloadAsync": true,
     "LoadPriority": 0,
     "Punchline": "Never miss a queue pop because of the wrong job again.",
-    "Changelog": "- chore: bump version to 1.3.1\n",
+    "Changelog": "- chore: bump version to 1.3.1",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/JobAutoSwitcher/master/images/icon.png",
     "ImageUrls": [],
     "AcceptsFeedback": false,
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12788,
+    "DownloadCount": 12792,
     "LastUpdate": 1777552378
   },
   {
@@ -148,7 +148,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Calculate the total market value of all your retainers",
-    "Changelog": "- Back off Universalis retries exponentially up to an hour\n",
+    "Changelog": "- Back off Universalis retries exponentially up to an hour",
     "IconUrl": "",
     "ImageUrls": [],
     "AcceptsFeedback": false,
@@ -157,7 +157,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.2.2/RetainerInventoryPrice.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.2.2/RetainerInventoryPrice.zip",
-    "DownloadCount": 212,
+    "DownloadCount": 215,
     "LastUpdate": 1790330480
   },
   {
@@ -182,7 +182,7 @@
     "CanUnloadAsync": true,
     "LoadPriority": 0,
     "Punchline": "Random FNAF-style jumpscares for FFXIV!",
-    "Changelog": "- ci: use 4-part assembly version, bump action versions\n",
+    "Changelog": "- ci: use 4-part assembly version, bump action versions",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/FoxyJumpscare/master/images/icon.png",
     "ImageUrls": [],
     "AcceptsFeedback": false,
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.2/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.2/FoxyJumpscare.zip",
-    "DownloadCount": 190,
+    "DownloadCount": 192,
     "LastUpdate": 1778183802
   },
   {
@@ -224,7 +224,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1795647588,
     "ImageUrls": [],
-    "DownloadCount": 128
+    "DownloadCount": 130
   },
   {
     "Author": "Vali",
@@ -254,7 +254,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1783144150,
     "ImageUrls": [],
-    "DownloadCount": 242
+    "DownloadCount": 244
   },
   {
     "Author": "Vali",
@@ -284,7 +284,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1795851468,
     "ImageUrls": [],
-    "DownloadCount": 135
+    "DownloadCount": 137
   },
   {
     "Author": "Vali",
@@ -306,7 +306,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "See exactly how any adventurer plate was made.",
-    "Changelog": "- Keep inspector header fixed while tab content scrolls\n",
+    "Changelog": "- Keep inspector header fixed while tab content scrolls",
     "ImageUrls": [],
     "AcceptsFeedback": false,
     "DownloadLinkInstall": "https://github.com/Valiice/PlatePeek/releases/download/v1.3.1/PlatePeek.zip",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.3.1/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.3.1/PlatePeek.zip",
-    "DownloadCount": 383,
+    "DownloadCount": 385,
     "LastUpdate": 1795853532
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.1.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.1.0/Culprit.zip",
-    "DownloadCount": 231,
+    "DownloadCount": 245,
     "LastUpdate": 1797130543
   },
   {
@@ -375,7 +375,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
-    "DownloadCount": 53,
+    "DownloadCount": 55,
     "LastUpdate": 1791587923
   },
   {
@@ -399,7 +399,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "See when your tanks and healers pressed their mitigations and heals.",
-    "Changelog": "- Add a website that shows a shared duty in the browser, without the game: https://valiice.github.io/MitRecap/\n- Add an Open in browser button that shows the current duty on that site in one click\n- Share codes now carry ability names, icons and cooldown lists. Codes from older versions still import in the plugin\n- Death rows name the hit that killed, not one that landed afterwards\n- Wipe mechanics that kill outright, such as Ancient Flare, are now recorded as the killing hit\n- \"nothing pressed\" is no longer shown for pulls under 15 seconds\n- The Player column is hidden when the duty has one player\n",
+    "Changelog": "- Add a website that shows a shared duty in the browser, without the game: https://valiice.github.io/MitRecap/\n- Add an Open in browser button that shows the current duty on that site in one click\n- Share codes now carry ability names, icons and cooldown lists. Codes from older versions still import in the plugin\n- Death rows name the hit that killed, not one that landed afterwards\n- Wipe mechanics that kill outright, such as Ancient Flare, are now recorded as the killing hit\n- \"nothing pressed\" is no longer shown for pulls under 15 seconds\n- The Player column is hidden when the duty has one player",
     "ImageUrls": [],
     "AcceptsFeedback": true,
     "DownloadLinkInstall": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
@@ -407,7 +407,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
-    "DownloadCount": 52,
+    "DownloadCount": 54,
     "LastUpdate": 1795134803
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 38,
+    "DownloadCount": 40,
     "LastUpdate": 1795106430
   },
   {
@@ -461,7 +461,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Expert delivery that keeps the gear you still need.",
-    "Changelog": "- Add a setting to hide rule tags and open rules on the right\n",
+    "Changelog": "- Add a setting to hide rule tags and open rules on the right",
     "ImageUrls": [],
     "AcceptsFeedback": true,
     "DownloadLinkInstall": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.3/SmartExpertDelivery.zip",
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.3/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.4.3/SmartExpertDelivery.zip",
-    "DownloadCount": 86,
+    "DownloadCount": 89,
     "LastUpdate": 1796664151
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.0.1/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.0.1/DupeFinder.zip",
-    "DownloadCount": 40,
+    "DownloadCount": 44,
     "LastUpdate": 1795860943
   },
   {
@@ -531,7 +531,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.0.0/RollCall.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.0.0/RollCall.zip",
-    "DownloadCount": 7,
+    "DownloadCount": 10,
     "LastUpdate": 1797084873
   }
 ]
