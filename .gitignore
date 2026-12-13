@@ -1,2 +1,2 @@
-.claude/
-images/
+__pycache__/
+.commit_message.txt

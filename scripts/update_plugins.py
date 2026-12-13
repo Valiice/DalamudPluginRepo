@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """
 Updates plugin information from GitHub releases and manifests.
+
+Set ADD_PLUGIN_REPO=owner/repo to add a plugin that is not in repo.json yet.
 """
+import io
 import json
 import os
 import re
 import sys
 import time
+import zipfile
 from datetime import datetime, timezone
 from typing import Optional, Tuple, List
 
 import requests
 
-# Configuration
 GITHUB_TOKEN = os.environ.get('GITHUB_TOKEN')
 HEADERS = {'Authorization': f'token {GITHUB_TOKEN}'} if GITHUB_TOKEN else {}
 REPO_FILE = "repo.json"
@@ -20,23 +23,33 @@ README_FILE = "README.md"
 BADGE_FILE = "badge.json"
 HISTORY_FILE = "stats/history.csv"
 HISTORY_HEADER = "timestamp,plugin,tag,published,downloads"
+TOTALS_FILE = "stats/totals.csv"
+TOTALS_HEADER = "timestamp,plugin,total_downloads,version,api_level"
+COMMIT_MESSAGE_FILE = ".commit_message.txt"
 START_MARKER = "<!--START_MARKER-->"
 END_MARKER = "<!--END_MARKER-->"
 REQUEST_TIMEOUT = 10  # seconds
-RATE_LIMIT_DELAY = 1  # seconds between API calls
+DOWNLOAD_TIMEOUT = 60  # seconds
+RATE_LIMIT_DELAY = 1  # seconds between plugins
+RELEASES_PER_PAGE = 100
 KAMORI_COUNTS_URL = "https://kamori.goats.dev/Plugin/DownloadCounts"
+REQUIRED_KEYS = ["Author", "Name", "InternalName", "AssemblyVersion", "RepoUrl", "DalamudApiLevel",
+                 "DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"]
+VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
+REPO_PATTERN = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
-def fetch_kamori_counts() -> dict:
-    """Fetch official Dalamud installer download counts from kamori.goats.dev."""
+def fetch_kamori_counts() -> Optional[dict]:
+    """Fetch official Dalamud installer download counts, or None when unavailable."""
     try:
         response = requests.get(KAMORI_COUNTS_URL, timeout=REQUEST_TIMEOUT)
         if response.status_code == 200:
             print("  Fetched kamori download counts.")
             return response.json()
+        print(f"  Warning: kamori returned HTTP {response.status_code}")
     except Exception as e:
         print(f"  Warning: could not fetch kamori counts: {e}")
-    return {}
+    return None
 
 
 def get_owner_repo(url: str) -> Tuple[Optional[str], Optional[str]]:
@@ -48,14 +61,19 @@ def get_owner_repo(url: str) -> Tuple[Optional[str], Optional[str]]:
 
 
 def to_unix_timestamp(iso_str: str) -> Optional[int]:
-    """Convert ISO datetime string to Unix timestamp."""
+    """Convert a GitHub UTC datetime string to a Unix timestamp."""
     if not iso_str:
         return None
     try:
-        dt = datetime.strptime(iso_str, "%Y-%m-%dT%H:%M:%SZ")
+        dt = datetime.strptime(iso_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         return int(dt.timestamp())
     except Exception:
         return None
+
+
+def to_assembly_version(tag: str) -> str:
+    version = tag.lstrip("v")
+    return f"{version}.0" if re.match(r"^\d+\.\d+\.\d+$", version) else version
 
 
 def verify_and_fix_url(url: str, preferred_branch: str) -> str:
@@ -69,7 +87,6 @@ def verify_and_fix_url(url: str, preferred_branch: str) -> str:
     except Exception:
         pass
 
-    # Try alternative branch
     new_url = url
     if preferred_branch == "master" and "/main/" in url:
         new_url = url.replace("/main/", "/master/")
@@ -84,6 +101,11 @@ def verify_and_fix_url(url: str, preferred_branch: str) -> str:
             pass
 
     return url
+
+
+def write_text(path: str, content: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(content)
 
 
 def update_readme(plugins_list: list) -> bool:
@@ -127,8 +149,7 @@ def update_readme(plugins_list: list) -> bool:
     )
 
     if new_content != content:
-        with open(README_FILE, "w", encoding="utf-8") as f:
-            f.write(new_content)
+        write_text(README_FILE, new_content)
         print("README.md updated.")
         return True
 
@@ -161,42 +182,41 @@ def update_badge(plugins_list: list) -> bool:
             if f.read() == content:
                 return False
 
-    with open(BADGE_FILE, "w", encoding="utf-8") as f:
-        f.write(content)
+    write_text(BADGE_FILE, content)
     print("badge.json updated.")
     return True
 
 
-def load_last_history_counts() -> dict:
-    """Read the most recent recorded download count per (plugin, tag) from the history CSV."""
-    counts = {}
-    if not os.path.exists(HISTORY_FILE):
-        return counts
+def load_last_values(path: str, key_columns: int) -> dict:
+    """Latest value columns per key from an append-only CSV, keyed by the first key_columns after timestamp."""
+    values = {}
+    if not os.path.exists(path):
+        return values
 
-    with open(HISTORY_FILE, "r", encoding="utf-8") as f:
-        next(f, None)  # skip header
+    with open(path, "r", encoding="utf-8") as f:
+        next(f, None)  # header
         for line in f:
-            parts = line.rstrip("\n").split(",")
-            if len(parts) == 5:
-                counts[(parts[1], parts[2])] = int(parts[4])
-    return counts
+            parts = line.rstrip("\r\n").split(",")
+            values[tuple(parts[1:1 + key_columns])] = tuple(parts[1 + key_columns:])
+    return values
 
 
-def append_history(rows: List[tuple]) -> bool:
-    """Append per-release download counts that changed since the last snapshot."""
-    last_counts = load_last_history_counts()
-    changed = [r for r in rows if last_counts.get((r[1], r[2])) != r[4]]
+def append_changed_rows(path: str, header: str, key_columns: int, rows: List[tuple]) -> bool:
+    """Append rows whose values changed since the last recorded row for the same key."""
+    last = load_last_values(path, key_columns)
+    changed = [r for r in rows
+               if last.get(tuple(str(v) for v in r[1:1 + key_columns])) != tuple(str(v) for v in r[1 + key_columns:])]
     if not changed:
         return False
 
-    os.makedirs(os.path.dirname(HISTORY_FILE), exist_ok=True)
-    is_new = not os.path.exists(HISTORY_FILE)
-    with open(HISTORY_FILE, "a", encoding="utf-8", newline="") as f:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    is_new = not os.path.exists(path)
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
         if is_new:
-            f.write(HISTORY_HEADER + "\n")
-        for timestamp, plugin, tag, published, count in changed:
-            f.write(f"{timestamp},{plugin},{tag},{published},{count}\n")
-    print(f"{HISTORY_FILE}: appended {len(changed)} rows.")
+            f.write(header + "\n")
+        for row in changed:
+            f.write(",".join(str(v) for v in row) + "\n")
+    print(f"{path}: appended {len(changed)} rows.")
     return True
 
 
@@ -212,148 +232,278 @@ def fetch_manifest(owner: str, repo: str, internal_name: str) -> Tuple[Optional[
     for url, branch in manifest_candidates:
         try:
             response = requests.get(url, timeout=REQUEST_TIMEOUT)
-            if response.status_code == 200:
+            if response.status_code == 200 and response.text.strip():
                 print(f"  Found manifest for {internal_name}")
                 return response.json(), branch
         except Exception:
             continue
 
+    print(f"  No manifest found for {internal_name}")
     return None, "master"
 
 
-def update_plugin_from_manifest(plugin: dict, manifest_data: dict, branch: str) -> bool:
+def update_plugin_from_manifest(plugin: dict, manifest_data: dict, branch: str) -> None:
     """Update plugin data from manifest."""
-    updated = False
-
-    # Update text fields
     for field in ["Punchline", "Description", "Tags", "Name"]:
         val = manifest_data.get(field)
         if val and val != plugin.get(field):
             plugin[field] = val
-            updated = True
 
-    # Update IconUrl with verification
     if manifest_data.get("IconUrl"):
         fixed = verify_and_fix_url(manifest_data["IconUrl"], branch)
         if fixed != plugin.get("IconUrl"):
             plugin["IconUrl"] = fixed
-            updated = True
 
-    # Update ImageUrls with verification
     raw_imgs = manifest_data.get("ImageUrls", [])
     fixed_imgs = [verify_and_fix_url(img, branch) for img in raw_imgs]
     if fixed_imgs != plugin.get("ImageUrls"):
         plugin["ImageUrls"] = fixed_imgs
-        updated = True
-
-    return updated
 
 
-def update_plugin_releases(plugin: dict, owner: str, repo: str) -> tuple[bool, str | None]:
-    """Update plugin version and download information from latest release."""
+def github_get(url: str) -> Optional[requests.Response]:
+    response = requests.get(url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
+    if response.status_code != 200:
+        print(f"  GitHub returned HTTP {response.status_code} for {url}")
+        return None
+    return response
+
+
+def zip_asset_url(release: dict) -> Optional[str]:
+    return next(
+        (asset["browser_download_url"] for asset in release.get("assets", []) if asset["name"].endswith(".zip")),
+        None
+    )
+
+
+def read_packaged_manifest(zip_url: str) -> Optional[dict]:
+    """The manifest DalamudPackager put inside the release zip; it carries the real DalamudApiLevel."""
+    try:
+        response = requests.get(zip_url, timeout=DOWNLOAD_TIMEOUT)
+        if response.status_code != 200:
+            print(f"  Release zip returned HTTP {response.status_code}")
+            return None
+        manifest_name = zip_url.rsplit("/", 1)[-1].removesuffix(".zip") + ".json"
+        with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+            if manifest_name not in archive.namelist():
+                print(f"  {manifest_name} is not in the release zip")
+                return None
+            return json.loads(archive.read(manifest_name).decode("utf-8-sig"))
+    except Exception as e:
+        print(f"  Could not read release zip manifest: {e}")
+        return None
+
+
+def update_plugin_releases(plugin: dict, owner: str, repo: str) -> Tuple[Optional[str], bool]:
+    """Apply the latest release. Returns (version note when it changed, fetch succeeded)."""
     internal_name = plugin.get("InternalName", "unknown")
 
-    # Fetch latest release
-    latest_url = f"https://api.github.com/repos/{owner}/{repo}/releases/latest"
     try:
-        response = requests.get(latest_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-        if response.status_code == 200:
-            release = response.json()
-            version = release.get("tag_name", "").lstrip("v")
-            if re.match(r"^\d+\.\d+\.\d+$", version):
-                version = f"{version}.0"
-            download_link = next(
-                (asset["browser_download_url"]
-                 for asset in release.get("assets", [])
-                 if asset["name"].endswith(".zip")),
-                None
-            )
+        response = github_get(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
+        if response is None:
+            return None, False
+        release = response.json()
+        version = to_assembly_version(release.get("tag_name", ""))
+        download_link = zip_asset_url(release)
 
-            if version and download_link and plugin.get("AssemblyVersion") != version:
-                print(f"  New version {version} for {internal_name}")
-                plugin["AssemblyVersion"] = version
-                plugin["DownloadLinkInstall"] = download_link
-                plugin["DownloadLinkUpdate"] = download_link
-                plugin["DownloadLinkTesting"] = download_link
-                plugin["Changelog"] = release.get("body", "")
-                return True, f"{internal_name} to v{version}"
+        if not version or not download_link or plugin.get("AssemblyVersion") == version:
+            return None, True
+
+        print(f"  New version {version} for {internal_name}")
+        plugin["AssemblyVersion"] = version
+        plugin["DownloadLinkInstall"] = download_link
+        plugin["DownloadLinkUpdate"] = download_link
+        plugin["DownloadLinkTesting"] = download_link
+        plugin["Changelog"] = (release.get("body") or "").strip() or plugin.get("Changelog", "")
+
+        packaged = read_packaged_manifest(download_link)
+        if packaged and packaged.get("DalamudApiLevel"):
+            plugin["DalamudApiLevel"] = packaged["DalamudApiLevel"]
+        return f"{internal_name} to v{version}", True
     except Exception as e:
         print(f"  Error fetching latest release for {internal_name}: {e}")
+        return None, False
 
-    return False, None
+
+def fetch_all_releases(owner: str, repo: str) -> Optional[list]:
+    releases = []
+    page = 1
+    while True:
+        response = github_get(
+            f"https://api.github.com/repos/{owner}/{repo}/releases?per_page={RELEASES_PER_PAGE}&page={page}")
+        if response is None:
+            return None
+        batch = response.json()
+        releases.extend(batch)
+        if len(batch) < RELEASES_PER_PAGE:
+            return releases
+        page += 1
 
 
-def update_plugin_stats(plugin: dict, owner: str, repo: str, kamori_counts: dict,
-                        history_rows: List[tuple], snapshot_ts: str) -> bool:
-    """Update plugin download count and last update time, and collect per-release history rows."""
-    updated = False
+def zip_downloads(release: dict) -> int:
+    return sum(
+        asset.get("download_count", 0)
+        for asset in release.get("assets", [])
+        if asset.get("name", "").endswith(".zip")
+    )
+
+
+def apply_download_count(plugin: dict, github_total: int, kamori_counts: Optional[dict]) -> bool:
+    """Set DownloadCount, never lowering it: a missing kamori response or key must not erase installer counts."""
+    name = plugin.get("InternalName", "unknown")
+    total = github_total + (kamori_counts or {}).get(name, 0)
+    old = plugin.get("DownloadCount", 0)
+    if total < old:
+        print(f"  Keeping DownloadCount {old} for {name}; new total {total} is lower")
+        return False
+    if total == old:
+        return False
+    plugin["DownloadCount"] = total
+    return True
+
+
+def update_plugin_stats(plugin: dict, owner: str, repo: str, kamori_counts: Optional[dict],
+                        history_rows: List[tuple], snapshot_ts: str) -> Tuple[bool, bool]:
+    """Update download count and collect per-release history rows. Returns (changed, fetch succeeded)."""
     internal_name = plugin.get("InternalName", "unknown")
 
-    # Fetch all releases for stats
-    all_releases_url = f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=100"
     try:
-        response = requests.get(all_releases_url, headers=HEADERS, timeout=REQUEST_TIMEOUT)
-        if response.status_code == 200:
-            all_releases = response.json()
-            if not all_releases:
-                print(f"  No releases returned for {internal_name}, keeping old stats")
-                return False
+        all_releases = fetch_all_releases(owner, repo)
+        if all_releases is None:
+            return False, False
+        if not all_releases:
+            print(f"  No releases returned for {internal_name}, keeping old stats")
+            return False, True
 
-            # Calculate total downloads
-            total_downloads = sum(
-                asset.get("download_count", 0)
-                for release in all_releases
-                for asset in release.get("assets", [])
-                if asset.get("name", "").endswith(".zip")
-            )
-            total_downloads += kamori_counts.get(internal_name, 0)
-
-            # Collect per-release counts for the history snapshot
-            for release in all_releases:
-                tag = release.get("tag_name")
-                if not tag:
-                    continue
-                count = sum(
-                    asset.get("download_count", 0)
-                    for asset in release.get("assets", [])
-                    if asset.get("name", "").endswith(".zip")
-                )
+        for release in all_releases:
+            tag = release.get("tag_name")
+            if tag:
                 published = release.get("published_at") or release.get("created_at") or ""
-                history_rows.append((snapshot_ts, internal_name, tag, published, count))
+                history_rows.append((snapshot_ts, internal_name, tag, published, zip_downloads(release)))
 
-            if plugin.get("DownloadCount") != total_downloads:
-                plugin["DownloadCount"] = total_downloads
-                updated = True
+        updated = apply_download_count(plugin, sum(zip_downloads(r) for r in all_releases), kamori_counts)
 
-            # Find last update time
-            all_dates = [
-                release.get("published_at") or release.get("created_at")
-                for release in all_releases
-                if release.get("published_at") or release.get("created_at")
-            ]
-
-            if all_dates:
-                last_updated_iso = max(all_dates)
-                last_updated_unix = to_unix_timestamp(last_updated_iso)
-
-                if last_updated_unix and plugin.get("LastUpdate") != last_updated_unix:
-                    plugin["LastUpdate"] = last_updated_unix
-                    updated = True
+        all_dates = [r.get("published_at") or r.get("created_at") for r in all_releases
+                     if r.get("published_at") or r.get("created_at")]
+        last_updated_unix = to_unix_timestamp(max(all_dates)) if all_dates else None
+        if last_updated_unix and plugin.get("LastUpdate") != last_updated_unix:
+            plugin["LastUpdate"] = last_updated_unix
+            updated = True
+        return updated, True
     except Exception as e:
         print(f"  Error fetching stats for {internal_name}: {e}")
+        return False, False
 
-    return updated
+
+def build_new_entry(owner_repo: str) -> Optional[dict]:
+    """A repo.json entry for a plugin that is not listed yet, built from its latest release."""
+    response = github_get(f"https://api.github.com/repos/{owner_repo}/releases/latest")
+    if response is None:
+        return None
+    release = response.json()
+    download_link = zip_asset_url(release)
+    packaged = read_packaged_manifest(download_link) if download_link else None
+    if not packaged or not packaged.get("InternalName"):
+        print(f"  No packaged manifest in the latest release of {owner_repo}")
+        return None
+
+    entry = dict(packaged)
+    entry["AssemblyVersion"] = to_assembly_version(release.get("tag_name", ""))
+    entry.setdefault("RepoUrl", f"https://github.com/{owner_repo}")
+    entry.setdefault("ImageUrls", [])
+    entry["Changelog"] = (release.get("body") or "").strip()
+    entry["DownloadLinkInstall"] = download_link
+    entry["IsHide"] = False
+    entry["IsTestingExclusive"] = False
+    entry["DownloadLinkTesting"] = download_link
+    entry["DownloadLinkUpdate"] = download_link
+    entry["DownloadCount"] = 0
+    entry["LastUpdate"] = to_unix_timestamp(release.get("published_at")) or int(time.time())
+    return entry
+
+
+def add_plugin(plugins: list, owner_repo: str) -> Optional[str]:
+    """Add the plugin released from owner_repo unless repo.json already lists it. Returns its name when added."""
+    if not REPO_PATTERN.match(owner_repo):
+        print(f"Ignoring invalid repository name: {owner_repo!r}")
+        return None
+    expected_owner = os.environ.get("GITHUB_REPOSITORY_OWNER")
+    if expected_owner and owner_repo.split("/")[0].lower() != expected_owner.lower():
+        print(f"Ignoring {owner_repo}: only {expected_owner} repositories can be added")
+        return None
+    repo_url = f"https://github.com/{owner_repo}".lower()
+    if any(p.get("RepoUrl", "").rstrip("/").lower() == repo_url for p in plugins):
+        return None
+
+    entry = build_new_entry(owner_repo)
+    if entry is None or any(p.get("InternalName") == entry["InternalName"] for p in plugins):
+        return None
+    plugins.append(entry)
+    print(f"Added {entry['InternalName']} from {owner_repo}")
+    return entry["InternalName"]
+
+
+def validate(plugins: list, original_count: int) -> List[str]:
+    """Problems that would break the plugin installer for users; empty when repo.json is safe to publish."""
+    problems = []
+    if not isinstance(plugins, list) or len(plugins) < original_count:
+        return [f"plugin count dropped from {original_count} to {len(plugins) if isinstance(plugins, list) else 0}"]
+    names = [p.get("InternalName") for p in plugins]
+    if len(set(names)) != len(names):
+        problems.append("duplicate InternalName")
+    for plugin in plugins:
+        name = plugin.get("InternalName", "?")
+        problems += [f"{name}: missing {key}" for key in REQUIRED_KEYS if not plugin.get(key)]
+        if not VERSION_PATTERN.match(str(plugin.get("AssemblyVersion", ""))):
+            problems.append(f"{name}: AssemblyVersion {plugin.get('AssemblyVersion')!r} is not 4-part")
+        for key in ("DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"):
+            if not str(plugin.get(key, "")).startswith("https://"):
+                problems.append(f"{name}: {key} is not an https link")
+    return problems
+
+
+def serialize(plugins: list) -> str:
+    return json.dumps(plugins, indent=2, ensure_ascii=False) + "\n"
+
+
+def totals_rows(plugins: list, snapshot_ts: str) -> List[tuple]:
+    return [(snapshot_ts, p["InternalName"], p.get("DownloadCount", 0), p.get("AssemblyVersion", ""),
+             p.get("DalamudApiLevel", "")) for p in plugins if p.get("InternalName")]
+
+
+def commit_message(added: List[str], version_updates: List[str], stats_changed: bool, readme_changed: bool) -> str:
+    if added:
+        msg = "Add " + ", ".join(added)
+    elif len(version_updates) == 1:
+        msg = f"Update {version_updates[0]}"
+    elif version_updates:
+        msg = f"Update {', '.join(v.split(' to ')[0] for v in version_updates)} to new versions"
+    elif stats_changed:
+        msg = "Update plugin download counts and stats"
+    elif readme_changed:
+        msg = "Update README plugin table"
+    else:
+        msg = "Update total downloads badge"
+    if readme_changed and "README" not in msg:
+        msg += " and README"
+    return msg
 
 
 def main():
-    """Main function to update all plugins."""
-    # Load existing plugins
     with open(REPO_FILE, "r", encoding="utf-8") as f:
-        plugins = json.load(f)
+        original_text = f.read()
+    plugins = json.loads(original_text)
+    original_count = len(plugins)
 
-    updated = False
-    version_updates: list[str] = []
+    added = []
+    new_repo = os.environ.get("ADD_PLUGIN_REPO", "").strip()
+    if new_repo:
+        name = add_plugin(plugins, new_repo)
+        if name:
+            added.append(name)
+
+    version_updates: List[str] = []
     stats_changed = False
+    fetch_failures = 0
     kamori_counts = fetch_kamori_counts()
     history_rows: List[tuple] = []
     snapshot_ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -361,74 +511,57 @@ def main():
     for i, plugin in enumerate(plugins):
         repo_url = plugin.get("RepoUrl")
         internal_name = plugin.get("InternalName")
-
         if not repo_url or not internal_name:
             continue
 
         print(f"\nProcessing {internal_name} ({i+1}/{len(plugins)})...")
-
         owner, repo = get_owner_repo(repo_url)
         if not owner or not repo:
             print(f"  Could not parse repo URL: {repo_url}")
             continue
 
-        # Fetch and update from manifest
         manifest_data, detected_branch = fetch_manifest(owner, repo, internal_name)
         if manifest_data:
-            if update_plugin_from_manifest(plugin, manifest_data, detected_branch):
-                updated = True
+            update_plugin_from_manifest(plugin, manifest_data, detected_branch)
 
-        # Update release information
-        release_updated, version_str = update_plugin_releases(plugin, owner, repo)
-        if release_updated:
-            updated = True
-            if version_str:
-                version_updates.append(version_str)
+        version_str, release_ok = update_plugin_releases(plugin, owner, repo)
+        if version_str:
+            version_updates.append(version_str)
 
-        # Update statistics
-        if update_plugin_stats(plugin, owner, repo, kamori_counts, history_rows, snapshot_ts):
-            updated = True
-            stats_changed = True
+        stats_updated, stats_ok = update_plugin_stats(plugin, owner, repo, kamori_counts, history_rows, snapshot_ts)
+        stats_changed |= stats_updated
+        if not (release_ok and stats_ok):
+            fetch_failures += 1
 
-        # Rate limiting
         time.sleep(RATE_LIMIT_DELAY)
 
-    # Save updated plugins
-    if updated:
-        print("\nUpdating repo.json...")
-        with open(REPO_FILE, "w", encoding="utf-8") as f:
-            json.dump(plugins, f, indent=2, ensure_ascii=False)
+    problems = validate(plugins, original_count)
+    if problems:
+        print("\nrepo.json would break the installer, not writing it:\n  " + "\n  ".join(problems))
+        return 1
 
-    # Update README, total downloads badge and per-release history
+    new_text = serialize(plugins)
+    repo_changed = new_text != original_text.replace("\r\n", "\n")
+    if repo_changed:
+        print("\nUpdating repo.json...")
+        write_text(REPO_FILE, new_text)
+
     readme_changed = update_readme(plugins)
     badge_changed = update_badge(plugins)
-    history_changed = append_history(history_rows)
+    history_changed = append_changed_rows(HISTORY_FILE, HISTORY_HEADER, 2, history_rows)
+    totals_changed = append_changed_rows(TOTALS_FILE, TOTALS_HEADER, 1, totals_rows(plugins, snapshot_ts))
+    stats_changed |= history_changed or totals_changed
 
-    if not updated and not readme_changed and not badge_changed and not history_changed:
-        print("\nNo changes needed.")
-        return 0
-
-    if version_updates:
-        if len(version_updates) == 1:
-            msg = f"Update {version_updates[0]}"
-        else:
-            names = ", ".join(v.split(" to ")[0] for v in version_updates)
-            msg = f"Update {names} to new versions"
-    elif stats_changed or history_changed:
-        msg = "Update plugin download counts and stats"
-    elif readme_changed:
-        msg = "Update README plugin table"
+    if repo_changed or readme_changed or badge_changed or stats_changed:
+        msg = commit_message(added, version_updates, stats_changed, readme_changed)
+        write_text(COMMIT_MESSAGE_FILE, msg)
+        print(f"\nCommit message: {msg}")
     else:
-        msg = "Update total downloads badge"
+        print("\nNo changes needed.")
 
-    if readme_changed and "README" not in msg:
-        msg += " and README"
-
-    with open(".commit_message.txt", "w", encoding="utf-8") as f:
-        f.write(msg)
-
-    print(f"\nCommit message: {msg}")
-    print("\nUpdate complete!")
+    if fetch_failures == len(plugins):
+        print("\nEvery plugin failed to fetch; failing the run so it shows up red.")
+        return 1
     return 0
 
 
