@@ -304,8 +304,14 @@ def update_plugin_releases(plugin: dict, owner: str, repo: str) -> Tuple[Optiona
         release = response.json()
         version = to_assembly_version(release.get("tag_name", ""))
         download_link = zip_asset_url(release)
+        changelog = (release.get("body") or "").strip()
 
-        if not version or not download_link or plugin.get("AssemblyVersion") == version:
+        if plugin.get("AssemblyVersion") == version:
+            if changelog and plugin.get("Changelog") != changelog:
+                print(f"  Release notes changed for {internal_name}")
+                plugin["Changelog"] = changelog
+            return None, True
+        if not version or not download_link:
             return None, True
         if not VERSION_PATTERN.match(version) or not download_link.startswith("https://"):
             print(f"  Skipping release {version} of {internal_name}: not a 4-part version with an https zip")
@@ -320,7 +326,7 @@ def update_plugin_releases(plugin: dict, owner: str, repo: str) -> Tuple[Optiona
         plugin["DownloadLinkInstall"] = download_link
         plugin["DownloadLinkUpdate"] = download_link
         plugin["DownloadLinkTesting"] = download_link
-        plugin["Changelog"] = (release.get("body") or "").strip() or plugin.get("Changelog", "")
+        plugin["Changelog"] = changelog or plugin.get("Changelog", "")
         plugin["DalamudApiLevel"] = packaged["DalamudApiLevel"]
         return f"{internal_name} to v{version}", True
     except Exception as e:

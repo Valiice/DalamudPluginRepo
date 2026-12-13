@@ -59,6 +59,24 @@ class AppendChangedRowsTests(unittest.TestCase):
         self.assertEqual(lines, ["h", "t1,A,5,1.0.0.0,15", "t1,B,1,1.0.0.0,15", "t2,B,2,1.0.0.0,15"])
 
 
+class ReleaseNotesTests(unittest.TestCase):
+    def release(self, body):
+        return mock.Mock(json=lambda: {"tag_name": "v1.2.0", "body": body,
+                                       "assets": [{"name": "Foo.zip", "browser_download_url": "https://x/Foo.zip"}]})
+
+    def test_edited_release_notes_reach_repo_json(self):
+        plugin = {"InternalName": "Foo", "AssemblyVersion": "1.2.0.0", "Changelog": "- old"}
+        with mock.patch.object(up, "github_get", return_value=self.release("- tidy\n")):
+            self.assertEqual(up.update_plugin_releases(plugin, "o", "Foo"), (None, True))
+        self.assertEqual(plugin["Changelog"], "- tidy")
+
+    def test_empty_release_notes_keep_the_changelog(self):
+        plugin = {"InternalName": "Foo", "AssemblyVersion": "1.2.0.0", "Changelog": "- old"}
+        with mock.patch.object(up, "github_get", return_value=self.release("")):
+            up.update_plugin_releases(plugin, "o", "Foo")
+        self.assertEqual(plugin["Changelog"], "- old")
+
+
 class PackagedManifestTests(unittest.TestCase):
     def zip_response(self, files):
         buffer = io.BytesIO()
