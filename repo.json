@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific",
-    "Changelog": "- Keep the title through loading screens, add duty pause and title filter\n- Handle Spotify timeouts and rate limits more gracefully\n- Make nearby song detection steadier and cheaper",
+    "Changelog": "- Your title no longer disappears after a teleport or zone change. It now comes back the moment the loading screen ends.\n- New option in the Account tab to hide your title while in a duty.\n- New filter template: make it render `false` to hide the title for certain tracks.\n- Nearby Listening keeps a player's last song after they walk away and pairs song and artist more reliably.\n- Clear chat messages when Spotify is slow or rate limiting, instead of failing silently.\n- `/spotifyhonorific` on its own now opens the settings window.",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
