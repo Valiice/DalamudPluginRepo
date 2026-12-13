@@ -1,7 +1,9 @@
+import io
 import json
 import os
 import tempfile
 import unittest
+import zipfile
 from unittest import mock
 
 import update_plugins as up
@@ -55,6 +57,25 @@ class AppendChangedRowsTests(unittest.TestCase):
                 lines = f.read().splitlines()
         self.assertTrue(changed)
         self.assertEqual(lines, ["h", "t1,A,5,1.0.0.0,15", "t1,B,1,1.0.0.0,15", "t2,B,2,1.0.0.0,15"])
+
+
+class PackagedManifestTests(unittest.TestCase):
+    def zip_response(self, files):
+        buffer = io.BytesIO()
+        with zipfile.ZipFile(buffer, "w") as archive:
+            for name, content in files.items():
+                archive.writestr(name, content)
+        return mock.Mock(status_code=200, content=buffer.getvalue())
+
+    def test_reads_the_plugin_manifest_not_deps_json(self):
+        response = self.zip_response({"Foo.deps.json": "{}", "Foo.json": '{"DalamudApiLevel": 15}'})
+        with mock.patch.object(up.requests, "get", return_value=response):
+            manifest = up.read_packaged_manifest("https://github.com/o/Foo/releases/download/v1.0.0/Foo.zip")
+        self.assertEqual(manifest, {"DalamudApiLevel": 15})
+
+    def test_missing_manifest_returns_none(self):
+        with mock.patch.object(up.requests, "get", return_value=self.zip_response({"Foo.deps.json": "{}"})):
+            self.assertIsNone(up.read_packaged_manifest("https://x/Foo.zip"))
 
 
 class AddPluginTests(unittest.TestCase):
