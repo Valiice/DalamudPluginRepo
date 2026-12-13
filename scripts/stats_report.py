@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Reports download growth and estimated active users per plugin from the
-stats CSVs (stats/backfill.csv and stats/history.csv).
+stats CSVs (stats/totals.csv and stats/history.csv).
 
 Usage (from the repository root):
     python scripts/stats_report.py            # all plugins
@@ -12,7 +12,7 @@ import os
 import sys
 from datetime import datetime, timedelta, timezone
 
-BACKFILL_FILE = "stats/backfill.csv"
+TOTALS_FILE = "stats/totals.csv"
 HISTORY_FILE = "stats/history.csv"
 
 # Releases published shortly after a Dalamud API level bump see a forced
@@ -28,12 +28,12 @@ def parse_ts(value: str) -> datetime:
     return dt.astimezone(timezone.utc)
 
 
-def load_backfill() -> dict:
+def load_totals() -> dict:
     """plugin -> list of (ts, total, api_level), chronological."""
     series: dict = {}
-    if not os.path.exists(BACKFILL_FILE):
+    if not os.path.exists(TOTALS_FILE):
         return series
-    with open(BACKFILL_FILE, "r", encoding="utf-8") as f:
+    with open(TOTALS_FILE, "r", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             series.setdefault(row["plugin"], []).append(
                 (parse_ts(row["timestamp"]), int(row["total_downloads"]), row["api_level"])
@@ -44,7 +44,7 @@ def load_backfill() -> dict:
 
 
 def load_history() -> dict:
-    """plugin -> {"releases": {tag: {"published", "count"}}, "totals": [(ts, total)]}."""
+    """plugin -> {tag: {"published", "count"}} with the latest count per release."""
     history: dict = {}
     if not os.path.exists(HISTORY_FILE):
         return history
@@ -52,27 +52,19 @@ def load_history() -> dict:
     with open(HISTORY_FILE, "r", encoding="utf-8") as f:
         rows = sorted(csv.DictReader(f), key=lambda r: r["timestamp"])
 
-    running: dict = {}
     for row in rows:
-        plugin = history.setdefault(
-            row["plugin"], {"releases": {}, "totals": []}
-        )
-        tag, count = row["tag"], int(row["downloads"])
-        plugin["releases"][tag] = {
+        history.setdefault(row["plugin"], {})[row["tag"]] = {
             "published": parse_ts(row["published"]) if row["published"] else None,
-            "count": count,
+            "count": int(row["downloads"]),
         }
-        counts = running.setdefault(row["plugin"], {})
-        counts[tag] = count
-        plugin["totals"].append((parse_ts(row["timestamp"]), sum(counts.values())))
     return history
 
 
-def api_bump_times(backfill_points: list) -> list:
+def api_bump_times(total_points: list) -> list:
     """Timestamps where the plugin's DalamudApiLevel changed."""
     bumps = []
     previous = None
-    for ts, _, api_level in backfill_points:
+    for ts, _, api_level in total_points:
         if previous is not None and api_level != previous:
             bumps.append(ts)
         previous = api_level
@@ -94,11 +86,10 @@ def rate_per_day(totals: list, days: int, now: datetime):
     return (v1 - v0) / span_days
 
 
-def report_plugin(name: str, backfill: dict, history: dict, now: datetime) -> None:
-    points = backfill.get(name, [])
-    hist = history.get(name, {"releases": {}, "totals": []})
+def report_plugin(name: str, totals_by_plugin: dict, history: dict, now: datetime) -> None:
+    points = totals_by_plugin.get(name, [])
     releases = [
-        (tag, info) for tag, info in hist["releases"].items() if info["published"]
+        (tag, info) for tag, info in history.get(name, {}).items() if info["published"]
     ]
     releases.sort(key=lambda r: r[1]["published"])
     bumps = api_bump_times(points)
@@ -107,9 +98,7 @@ def report_plugin(name: str, backfill: dict, history: dict, now: datetime) -> No
     print(f"\n=== {name} ===")
     print(f"Total downloads: {total}")
 
-    # Growth rates from the merged cumulative series
-    totals = [(ts, v) for ts, v, _ in points] + hist["totals"]
-    totals.sort(key=lambda p: p[0])
+    totals = [(ts, v) for ts, v, _ in points]
     for days in (7, 30):
         rate = rate_per_day(totals, days, now)
         print(f"Downloads/day (last {days}d): " + (f"{rate:.1f}" if rate is not None else "n/a"))
@@ -148,17 +137,16 @@ def report_plugin(name: str, backfill: dict, history: dict, now: datetime) -> No
 
 
 def main() -> int:
-    backfill = load_backfill()
+    totals_by_plugin = load_totals()
     history = load_history()
-    if not backfill and not history:
-        print("No stats found. Run scripts/backfill_stats.py or wait for the "
-              "update-plugins workflow to populate stats/history.csv.")
+    if not totals_by_plugin and not history:
+        print("No stats found. The update-plugins workflow writes them to stats/.")
         return 1
 
     now = datetime.now(timezone.utc)
     names = sorted(
-        set(backfill) | set(history),
-        key=lambda n: backfill.get(n, [(None, 0, None)])[-1][1],
+        set(totals_by_plugin) | set(history),
+        key=lambda n: totals_by_plugin.get(n, [(None, 0, None)])[-1][1],
         reverse=True,
     )
     if len(sys.argv) > 1:
@@ -169,7 +157,7 @@ def main() -> int:
             return 1
 
     for name in names:
-        report_plugin(name, backfill, history, now)
+        report_plugin(name, totals_by_plugin, history, now)
     return 0
 
 

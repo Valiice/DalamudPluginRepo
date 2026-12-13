@@ -46,6 +46,14 @@ Once added, these plugins will appear inside the **Plugin Installer** (accessibl
 
 If you encounter issues with a specific plugin, please open an issue on its respective GitHub repository linked in the table above.
 
+## How this repository updates
+
+A GitHub Actions workflow rebuilds `repo.json` from each plugin's latest GitHub release. It runs once a day, and right away when a plugin's release workflow sends a `plugin-release` event. It refuses to write a `repo.json` that would break the installer.
+
+Download counts are kept over time in `stats/totals.csv` (total per plugin) and `stats/history.csv` (per release). Run `python scripts/stats_report.py` for growth and active user estimates.
+
+To add a new plugin, publish its first release, then run the workflow by hand with the plugin's `owner/repo`. A release event from a plugin that is not listed yet adds it too.
+
 ## License
 
 This repository and its contents are licensed under the **GNU Affero General Public License v3.0**. See the [LICENSE](./LICENSE) file for more details.
