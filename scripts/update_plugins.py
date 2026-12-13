@@ -307,6 +307,13 @@ def update_plugin_releases(plugin: dict, owner: str, repo: str) -> Tuple[Optiona
 
         if not version or not download_link or plugin.get("AssemblyVersion") == version:
             return None, True
+        if not VERSION_PATTERN.match(version) or not download_link.startswith("https://"):
+            print(f"  Skipping release {version} of {internal_name}: not a 4-part version with an https zip")
+            return None, True
+        packaged = read_packaged_manifest(download_link)
+        if not packaged or not packaged.get("DalamudApiLevel"):
+            print(f"  Skipping release {version} of {internal_name} until its zip manifest can be read")
+            return None, False
 
         print(f"  New version {version} for {internal_name}")
         plugin["AssemblyVersion"] = version
@@ -314,10 +321,7 @@ def update_plugin_releases(plugin: dict, owner: str, repo: str) -> Tuple[Optiona
         plugin["DownloadLinkUpdate"] = download_link
         plugin["DownloadLinkTesting"] = download_link
         plugin["Changelog"] = (release.get("body") or "").strip() or plugin.get("Changelog", "")
-
-        packaged = read_packaged_manifest(download_link)
-        if packaged and packaged.get("DalamudApiLevel"):
-            plugin["DalamudApiLevel"] = packaged["DalamudApiLevel"]
+        plugin["DalamudApiLevel"] = packaged["DalamudApiLevel"]
         return f"{internal_name} to v{version}", True
     except Exception as e:
         print(f"  Error fetching latest release for {internal_name}: {e}")
@@ -408,7 +412,7 @@ def build_new_entry(owner_repo: str) -> Optional[dict]:
 
     entry = dict(packaged)
     entry["AssemblyVersion"] = to_assembly_version(release.get("tag_name", ""))
-    entry.setdefault("RepoUrl", f"https://github.com/{owner_repo}")
+    entry["RepoUrl"] = entry.get("RepoUrl") or f"https://github.com/{owner_repo}"
     entry.setdefault("ImageUrls", [])
     entry["Changelog"] = (release.get("body") or "").strip()
     entry["DownloadLinkInstall"] = download_link
