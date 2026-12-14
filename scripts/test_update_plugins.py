@@ -129,7 +129,7 @@ class ReleaseAnnouncementTests(unittest.TestCase):
         return "Foo to v1.3.0.0", True
 
     def run_main(self, plugin, releases, env=None, post=None):
-        """Run main() on a one-plugin repo.json in a temp folder; returns the mocked requests.post."""
+        """Run main() and the announce step on a one-plugin repo.json in a temp folder; returns the mocked requests.post."""
         post = post or mock.Mock(return_value=mock.Mock(ok=True))
         env = {"DISCORD_RELEASES_WEBHOOK": self.WEBHOOK} if env is None else env
         start = os.getcwd()
@@ -146,6 +146,7 @@ class ReleaseAnnouncementTests(unittest.TestCase):
                         mock.patch.object(up.requests, "post", post), \
                         mock.patch("builtins.print") as printed:
                     self.assertEqual(up.main(), 0)
+                    self.assertEqual(up.announce_pending(), 0)
             finally:
                 os.chdir(start)
         self.output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
@@ -190,6 +191,23 @@ class ReleaseAnnouncementTests(unittest.TestCase):
         message = up.release_message(self.plugin(Changelog="x" * 5000))
         self.assertEqual(len(message), up.DISCORD_MESSAGE_LIMIT - 1)
         self.assertTrue(message.endswith(f"...\n{self.LINK}"))
+
+
+class AnnouncePendingTests(unittest.TestCase):
+    def test_posts_only_pending_plugins_and_clears_the_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo, pending = os.path.join(folder, "repo.json"), os.path.join(folder, "pending.json")
+            with open(repo, "w", encoding="utf-8") as f:
+                json.dump([{"InternalName": "Foo"}, {"InternalName": "Bar"}], f)
+            with open(pending, "w", encoding="utf-8") as f:
+                json.dump(["Bar"], f)
+            with mock.patch.object(up, "REPO_FILE", repo), mock.patch.object(up, "PENDING_RELEASES_FILE", pending), \
+                    mock.patch.object(up, "announce_releases") as announce:
+                self.assertEqual(up.announce_pending(), 0)
+                announce.assert_called_once_with([{"InternalName": "Bar"}])
+                self.assertFalse(os.path.exists(pending))
+                self.assertEqual(up.announce_pending(), 0)
+                announce.assert_called_once()
 
 
 if __name__ == "__main__":
