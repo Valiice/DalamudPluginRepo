@@ -114,7 +114,7 @@ class AddPluginTests(unittest.TestCase):
 
 class ReleaseAnnouncementTests(unittest.TestCase):
     WEBHOOK = "https://discord.test/api/webhooks/1/secret"
-    LINK = "<https://github.com/Valiice/Foo/releases/latest>"
+    LINK = "-# [Release on GitHub](<https://github.com/Valiice/Foo/releases/latest>)"
 
     def plugin(self, **overrides):
         return {"Author": "Valiice", "Name": "Foo Bar", "InternalName": "Foo", "AssemblyVersion": "1.2.0.0",
@@ -156,13 +156,13 @@ class ReleaseAnnouncementTests(unittest.TestCase):
         post = self.run_main(self.plugin(), self.apply_release)
         post.assert_called_once_with(
             self.WEBHOOK,
-            json={"content": f"**Foo Bar 1.3.0.0**\n- new thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
+            json={"content": f"## Foo Bar 1.3.0.0\n- new thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
             timeout=up.REQUEST_TIMEOUT)
 
     def test_role_is_pinged_on_the_last_line(self):
         env = {"DISCORD_RELEASES_WEBHOOK": self.WEBHOOK, "DISCORD_RELEASES_ROLE": "42"}
         payload = self.run_main(self.plugin(), self.apply_release, env=env).call_args.kwargs["json"]
-        self.assertTrue(payload["content"].endswith(f"{self.LINK}\n<@&42>"))
+        self.assertTrue(payload["content"].endswith(f"{self.LINK} \u00b7 <@&42>"))
         self.assertEqual(payload["allowed_mentions"], {"parse": [], "roles": ["42"]})
 
     def test_stats_only_run_posts_nothing(self):
@@ -185,7 +185,11 @@ class ReleaseAnnouncementTests(unittest.TestCase):
             self.assertNotIn(self.WEBHOOK, self.output)
 
     def test_message_falls_back_to_the_punchline(self):
-        self.assertEqual(up.release_message(self.plugin(Changelog="")), f"**Foo Bar 1.2.0.0**\nDoes foo.\n{self.LINK}")
+        self.assertEqual(up.release_message(self.plugin(Changelog="")), f"## Foo Bar 1.2.0.0\nDoes foo.\n{self.LINK}")
+
+    def test_change_labels_are_bold(self):
+        message = up.release_message(self.plugin(Changelog="- New: a\n- Fixed: b\n- plain"))
+        self.assertIn("- **New:** a\n- **Fixed:** b\n- plain", message)
 
     def test_long_changelog_is_cut_and_keeps_the_link(self):
         message = up.release_message(self.plugin(Changelog="x" * 5000))

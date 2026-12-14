@@ -38,6 +38,7 @@ RELEASES_PER_PAGE = 100
 KAMORI_COUNTS_URL = "https://kamori.goats.dev/Plugin/DownloadCounts"
 DISCORD_MESSAGE_LIMIT = 1950  # Discord allows 2000; the rest is room for the role ping
 TRUNCATION_MARK = "..."
+CHANGE_LABEL = re.compile(r"^- (New|Improved|Fixed):", re.MULTILINE)
 REQUIRED_KEYS = ["Author", "Name", "InternalName", "AssemblyVersion", "RepoUrl", "DalamudApiLevel",
                  "DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"]
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
@@ -505,10 +506,10 @@ def commit_message(added: List[str], version_updates: List[str], stats_changed: 
 
 def release_message(plugin: dict) -> str:
     """The Discord post for a new plugin version, with the notes cut so it fits in one message."""
-    title = f"**{plugin.get('Name') or plugin['InternalName']} {plugin['AssemblyVersion']}**"
-    # Angle brackets stop Discord from adding a link preview.
-    link = f"<{plugin['RepoUrl'].rstrip('/')}/releases/latest>"
-    notes = plugin.get("Changelog") or plugin.get("Punchline") or ""
+    title = f"## {plugin.get('Name') or plugin['InternalName']} {plugin['AssemblyVersion']}"
+    # "-#" is Discord's small text. Angle brackets stop Discord from adding a link preview.
+    link = f"-# [Release on GitHub](<{plugin['RepoUrl'].rstrip('/')}/releases/latest>)"
+    notes = CHANGE_LABEL.sub(r"- **\1:**", plugin.get("Changelog") or plugin.get("Punchline") or "")
     room = DISCORD_MESSAGE_LIMIT - 1 - len(title) - len(link) - len("\n\n")
     if len(notes) > room:
         notes = notes[:room - len(TRUNCATION_MARK)].rstrip() + TRUNCATION_MARK
@@ -521,7 +522,7 @@ def announce_releases(released: List[dict]) -> None:
     if not webhook:
         return
     role = os.environ.get("DISCORD_RELEASES_ROLE")
-    ping = f"\n<@&{role}>" if role else ""
+    ping = f" \u00b7 <@&{role}>" if role else ""
     # Only this role may be pinged, so nothing written in a changelog can mention anyone.
     mentions = {"parse": [], "roles": [role]} if role else {"parse": []}
     for plugin in released:
