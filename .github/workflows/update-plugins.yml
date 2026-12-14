@@ -28,6 +28,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          # A queued run would otherwise work on the commit it was started from and announce old news.
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -42,8 +45,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ADD_PLUGIN_REPO: ${{ github.event.client_payload.repo || inputs.add_repo }}
-          DISCORD_RELEASES_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
-          DISCORD_RELEASES_ROLE: ${{ vars.DISCORD_RELEASES_ROLE }}
         run: python scripts/update_plugins.py
 
       - name: Commit and push changes
@@ -58,3 +59,10 @@ jobs:
           git commit -F .commit_message.txt
           git pull --rebase
           git push
+
+      # After the push, so a run that could not save repo.json announces nothing.
+      - name: Announce new versions in Discord
+        env:
+          DISCORD_RELEASES_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+          DISCORD_RELEASES_ROLE: ${{ vars.DISCORD_RELEASES_ROLE }}
+        run: python scripts/update_plugins.py --announce

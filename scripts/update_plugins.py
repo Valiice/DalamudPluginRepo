@@ -28,6 +28,7 @@ HISTORY_HEADER = "timestamp,plugin,tag,published,downloads"
 TOTALS_FILE = "stats/totals.csv"
 TOTALS_HEADER = "timestamp,plugin,total_downloads,version,api_level"
 COMMIT_MESSAGE_FILE = ".commit_message.txt"
+PENDING_RELEASES_FILE = ".pending_releases.json"
 START_MARKER = "<!--START_MARKER-->"
 END_MARKER = "<!--END_MARKER-->"
 REQUEST_TIMEOUT = 10  # seconds
@@ -537,7 +538,22 @@ def announce_releases(released: List[dict]) -> None:
             print(f"  Warning: could not post {name} to Discord: {type(e).__name__}")
 
 
+def announce_pending() -> int:
+    """Post the releases the last update found. The workflow calls this only after the push went through,
+    so a run that could not save repo.json announces nothing and the next run cannot announce it twice."""
+    if not os.path.exists(PENDING_RELEASES_FILE):
+        return 0
+    with open(PENDING_RELEASES_FILE, "r", encoding="utf-8") as f:
+        names = set(json.load(f))
+    with open(REPO_FILE, "r", encoding="utf-8") as f:
+        announce_releases([plugin for plugin in json.load(f) if plugin.get("InternalName") in names])
+    os.remove(PENDING_RELEASES_FILE)
+    return 0
+
+
 def main():
+    if sys.argv[1:] == ["--announce"]:
+        return announce_pending()
     with open(REPO_FILE, "r", encoding="utf-8") as f:
         original_text = f.read()
     plugins = json.loads(original_text)
@@ -611,7 +627,8 @@ def main():
     else:
         print("\nNo changes needed.")
 
-    announce_releases(released)
+    if released:
+        write_text(PENDING_RELEASES_FILE, json.dumps([plugin["InternalName"] for plugin in released]))
 
     if fetch_failures == len(plugins):
         print("\nEvery plugin failed to fetch; failing the run so it shows up red.")
