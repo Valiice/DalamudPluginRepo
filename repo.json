@@ -3,7 +3,7 @@
     "Author": "Vali",
     "Name": "SpotifyHonorific",
     "InternalName": "SpotifyHonorific",
-    "AssemblyVersion": "1.20.1.0",
+    "AssemblyVersion": "1.20.2.0",
     "Description": "Update honorific title based on your currently playing Spotify track",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/SpotifyHonorific",
@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific",
-    "Changelog": "- Optional Hide title in duties setting in the Account tab: your title is removed during duties and Spotify is not checked until you leave\n- /spotifyhonorific on its own now opens the settings window\n- Your title no longer disappears after a teleport or zone change, including teleports within the same zone\n- The settings window shows a red Honorific missing label when Honorific is not available, and an amber Spotify problem label that explains what went wrong when you hover it\n- Clearer messages when the Spotify login fails, Spotify is slow to answer, or Spotify rate limits a request\n- Nearby Listening remembers a player's last song after they walk away, and pairs song and artist more reliably for titles that cycle between them\n- Removed the unused filter template box",
+    "Changelog": "- Fixed: with Hide title in duties on, your old song title could stay visible for the whole duty.",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
@@ -26,13 +26,13 @@
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image3.png"
     ],
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.1/SpotifyHonorific.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.2/SpotifyHonorific.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.1/SpotifyHonorific.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.1/SpotifyHonorific.zip",
+    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.2/SpotifyHonorific.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.20.2/SpotifyHonorific.zip",
     "DownloadCount": 21585,
-    "LastUpdate": 1797136133
+    "LastUpdate": 1797207665
   },
   {
     "Author": "Vali",
