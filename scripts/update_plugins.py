@@ -3,7 +3,8 @@
 Updates plugin information from GitHub releases and manifests.
 
 Set ADD_PLUGIN_REPO=owner/repo to add a plugin that is not in repo.json yet.
-Set DISCORD_RELEASES_WEBHOOK to announce new plugin versions in a Discord channel.
+Set DISCORD_RELEASES_WEBHOOK to announce new plugin versions in a Discord channel,
+and DISCORD_RELEASES_ROLE to ping that role id with each announcement.
 """
 import io
 import json
@@ -34,7 +35,7 @@ DOWNLOAD_TIMEOUT = 60  # seconds
 RATE_LIMIT_DELAY = 1  # seconds between plugins
 RELEASES_PER_PAGE = 100
 KAMORI_COUNTS_URL = "https://kamori.goats.dev/Plugin/DownloadCounts"
-DISCORD_MESSAGE_LIMIT = 2000
+DISCORD_MESSAGE_LIMIT = 1950  # Discord allows 2000; the rest is room for the role ping
 TRUNCATION_MARK = "..."
 REQUIRED_KEYS = ["Author", "Name", "InternalName", "AssemblyVersion", "RepoUrl", "DalamudApiLevel",
                  "DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"]
@@ -518,13 +519,17 @@ def announce_releases(released: List[dict]) -> None:
     webhook = os.environ.get("DISCORD_RELEASES_WEBHOOK")
     if not webhook:
         return
+    role = os.environ.get("DISCORD_RELEASES_ROLE")
+    ping = f"\n<@&{role}>" if role else ""
+    # Only this role may be pinged, so nothing written in a changelog can mention anyone.
+    mentions = {"parse": [], "roles": [role]} if role else {"parse": []}
     for plugin in released:
         if plugin.get("IsHide"):
             continue
         name = plugin.get("InternalName", "unknown")
         # The webhook URL is a secret and requests puts it in its error text, so only the error type is printed.
         try:
-            payload = {"content": release_message(plugin), "allowed_mentions": {"parse": []}}
+            payload = {"content": release_message(plugin) + ping, "allowed_mentions": mentions}
             response = requests.post(webhook, json=payload, timeout=REQUEST_TIMEOUT)
             if not response.ok:
                 print(f"  Warning: Discord returned HTTP {response.status_code} for {name}")
