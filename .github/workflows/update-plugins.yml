@@ -43,6 +43,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ADD_PLUGIN_REPO: ${{ github.event.client_payload.repo || inputs.add_repo }}
           DISCORD_RELEASES_WEBHOOK: ${{ secrets.DISCORD_RELEASES_WEBHOOK }}
+          DISCORD_RELEASES_ROLE: ${{ vars.DISCORD_RELEASES_ROLE }}
         run: python scripts/update_plugins.py
 
       - name: Commit and push changes

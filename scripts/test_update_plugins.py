@@ -158,6 +158,12 @@ class ReleaseAnnouncementTests(unittest.TestCase):
             json={"content": f"**Foo Bar 1.3.0.0**\n- new thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
             timeout=up.REQUEST_TIMEOUT)
 
+    def test_role_is_pinged_on_the_last_line(self):
+        env = {"DISCORD_RELEASES_WEBHOOK": self.WEBHOOK, "DISCORD_RELEASES_ROLE": "42"}
+        payload = self.run_main(self.plugin(), self.apply_release, env=env).call_args.kwargs["json"]
+        self.assertTrue(payload["content"].endswith(f"{self.LINK}\n<@&42>"))
+        self.assertEqual(payload["allowed_mentions"], {"parse": [], "roles": ["42"]})
+
     def test_stats_only_run_posts_nothing(self):
         self.run_main(self.plugin(), lambda *args: (None, True)).assert_not_called()
 
