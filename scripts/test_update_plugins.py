@@ -112,5 +112,79 @@ class AddPluginTests(unittest.TestCase):
             build.assert_not_called()
 
 
+class ReleaseAnnouncementTests(unittest.TestCase):
+    WEBHOOK = "https://discord.test/api/webhooks/1/secret"
+    LINK = "<https://github.com/Valiice/Foo/releases/latest>"
+
+    def plugin(self, **overrides):
+        return {"Author": "Valiice", "Name": "Foo Bar", "InternalName": "Foo", "AssemblyVersion": "1.2.0.0",
+                "RepoUrl": "https://github.com/Valiice/Foo", "DalamudApiLevel": 15, "Punchline": "Does foo.",
+                "Changelog": "- old", "IsHide": False, "DownloadCount": 5,
+                "DownloadLinkInstall": "https://x/Foo.zip", "DownloadLinkTesting": "https://x/Foo.zip",
+                "DownloadLinkUpdate": "https://x/Foo.zip", **overrides}
+
+    def apply_release(self, plugin, owner, repo):
+        plugin["AssemblyVersion"] = "1.3.0.0"
+        plugin["Changelog"] = "- new thing"
+        return "Foo to v1.3.0.0", True
+
+    def run_main(self, plugin, releases, env=None, post=None):
+        """Run main() on a one-plugin repo.json in a temp folder; returns the mocked requests.post."""
+        post = post or mock.Mock(return_value=mock.Mock(ok=True))
+        env = {"DISCORD_RELEASES_WEBHOOK": self.WEBHOOK} if env is None else env
+        start = os.getcwd()
+        with tempfile.TemporaryDirectory() as folder:
+            os.chdir(folder)
+            try:
+                up.write_text(up.REPO_FILE, up.serialize([plugin]))
+                with mock.patch.dict(os.environ, env, clear=True), \
+                        mock.patch.object(up, "fetch_kamori_counts", return_value=None), \
+                        mock.patch.object(up, "fetch_manifest", return_value=(None, "master")), \
+                        mock.patch.object(up, "update_plugin_releases", side_effect=releases), \
+                        mock.patch.object(up, "update_plugin_stats", return_value=(True, True)), \
+                        mock.patch.object(up.time, "sleep"), \
+                        mock.patch.object(up.requests, "post", post), \
+                        mock.patch("builtins.print") as printed:
+                    self.assertEqual(up.main(), 0)
+            finally:
+                os.chdir(start)
+        self.output = "\n".join(str(call.args[0]) for call in printed.call_args_list)
+        return post
+
+    def test_new_version_posts_once(self):
+        post = self.run_main(self.plugin(), self.apply_release)
+        post.assert_called_once_with(
+            self.WEBHOOK,
+            json={"content": f"**Foo Bar 1.3.0.0**\n- new thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
+            timeout=up.REQUEST_TIMEOUT)
+
+    def test_stats_only_run_posts_nothing(self):
+        self.run_main(self.plugin(), lambda *args: (None, True)).assert_not_called()
+
+    def test_hidden_plugin_posts_nothing(self):
+        self.run_main(self.plugin(IsHide=True), self.apply_release).assert_not_called()
+
+    def test_unset_or_empty_webhook_posts_nothing(self):
+        self.run_main(self.plugin(), self.apply_release, env={}).assert_not_called()
+        self.run_main(self.plugin(), self.apply_release, env={"DISCORD_RELEASES_WEBHOOK": ""}).assert_not_called()
+
+    def test_failed_post_warns_without_the_webhook_url(self):
+        failures = [mock.Mock(side_effect=up.requests.ConnectionError(f"no route to {self.WEBHOOK}")),
+                    mock.Mock(return_value=mock.Mock(ok=False, status_code=500))]
+        for post in failures:
+            self.run_main(self.plugin(), self.apply_release, post=post)
+            post.assert_called_once()
+            self.assertIn("Warning", self.output)
+            self.assertNotIn(self.WEBHOOK, self.output)
+
+    def test_message_falls_back_to_the_punchline(self):
+        self.assertEqual(up.release_message(self.plugin(Changelog="")), f"**Foo Bar 1.2.0.0**\nDoes foo.\n{self.LINK}")
+
+    def test_long_changelog_is_cut_and_keeps_the_link(self):
+        message = up.release_message(self.plugin(Changelog="x" * 5000))
+        self.assertEqual(len(message), up.DISCORD_MESSAGE_LIMIT - 1)
+        self.assertTrue(message.endswith(f"...\n{self.LINK}"))
+
+
 if __name__ == "__main__":
     unittest.main()
