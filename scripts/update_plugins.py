@@ -3,6 +3,7 @@
 Updates plugin information from GitHub releases and manifests.
 
 Set ADD_PLUGIN_REPO=owner/repo to add a plugin that is not in repo.json yet.
+Set DISCORD_RELEASES_WEBHOOK to announce new plugin versions in a Discord channel.
 """
 import io
 import json
@@ -33,6 +34,8 @@ DOWNLOAD_TIMEOUT = 60  # seconds
 RATE_LIMIT_DELAY = 1  # seconds between plugins
 RELEASES_PER_PAGE = 100
 KAMORI_COUNTS_URL = "https://kamori.goats.dev/Plugin/DownloadCounts"
+DISCORD_MESSAGE_LIMIT = 2000
+TRUNCATION_MARK = "..."
 REQUIRED_KEYS = ["Author", "Name", "InternalName", "AssemblyVersion", "RepoUrl", "DalamudApiLevel",
                  "DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"]
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
@@ -498,6 +501,37 @@ def commit_message(added: List[str], version_updates: List[str], stats_changed: 
     return msg
 
 
+def release_message(plugin: dict) -> str:
+    """The Discord post for a new plugin version, with the notes cut so it fits in one message."""
+    title = f"**{plugin.get('Name') or plugin['InternalName']} {plugin['AssemblyVersion']}**"
+    # Angle brackets stop Discord from adding a link preview.
+    link = f"<{plugin['RepoUrl'].rstrip('/')}/releases/latest>"
+    notes = plugin.get("Changelog") or plugin.get("Punchline") or ""
+    room = DISCORD_MESSAGE_LIMIT - 1 - len(title) - len(link) - len("\n\n")
+    if len(notes) > room:
+        notes = notes[:room - len(TRUNCATION_MARK)].rstrip() + TRUNCATION_MARK
+    return "\n".join(part for part in (title, notes, link) if part)
+
+
+def announce_releases(released: List[dict]) -> None:
+    """Post each new visible plugin version to Discord. A failed post only warns."""
+    webhook = os.environ.get("DISCORD_RELEASES_WEBHOOK")
+    if not webhook:
+        return
+    for plugin in released:
+        if plugin.get("IsHide"):
+            continue
+        name = plugin.get("InternalName", "unknown")
+        # The webhook URL is a secret and requests puts it in its error text, so only the error type is printed.
+        try:
+            payload = {"content": release_message(plugin), "allowed_mentions": {"parse": []}}
+            response = requests.post(webhook, json=payload, timeout=REQUEST_TIMEOUT)
+            if not response.ok:
+                print(f"  Warning: Discord returned HTTP {response.status_code} for {name}")
+        except Exception as e:
+            print(f"  Warning: could not post {name} to Discord: {type(e).__name__}")
+
+
 def main():
     with open(REPO_FILE, "r", encoding="utf-8") as f:
         original_text = f.read()
@@ -512,6 +546,7 @@ def main():
             added.append(name)
 
     version_updates: List[str] = []
+    released: List[dict] = []
     stats_changed = False
     fetch_failures = 0
     kamori_counts = fetch_kamori_counts()
@@ -537,6 +572,8 @@ def main():
         version_str, release_ok = update_plugin_releases(plugin, owner, repo)
         if version_str:
             version_updates.append(version_str)
+        if version_str or internal_name in added:
+            released.append(plugin)
 
         stats_updated, stats_ok = update_plugin_stats(plugin, owner, repo, kamori_counts, history_rows, snapshot_ts)
         stats_changed |= stats_updated
@@ -568,6 +605,8 @@ def main():
         print(f"\nCommit message: {msg}")
     else:
         print("\nNo changes needed.")
+
+    announce_releases(released)
 
     if fetch_failures == len(plugins):
         print("\nEvery plugin failed to fetch; failing the run so it shows up red.")
