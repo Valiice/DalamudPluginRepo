@@ -3,7 +3,7 @@
     "Author": "Vali",
     "Name": "SpotifyHonorific",
     "InternalName": "SpotifyHonorific",
-    "AssemblyVersion": "1.21.0.0",
+    "AssemblyVersion": "1.21.1.0",
     "Description": "Updates your honorific title based on your currently playing Spotify track.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/SpotifyHonorific",
@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific.",
-    "Changelog": "- New: A \"What's new\" window shows the changes once after each update.\n- New: Vali's Plugins now has a Discord for help, ideas and release news. Join from the Discord button in the header.\n- New: A setting to hide the Support and Discord buttons.",
+    "Changelog": "- Fixed: Spotify login now works on Linux setups where the browser does not open or the page after login does not load. While the login is waiting you can copy the login link, then paste the address your browser ended on to finish.\n- Improved: The login now waits up to 5 minutes instead of 1, and can be cancelled.",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
@@ -26,13 +26,13 @@
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image3.png"
     ],
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.0/SpotifyHonorific.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.0/SpotifyHonorific.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.0/SpotifyHonorific.zip",
-    "DownloadCount": 22287,
-    "LastUpdate": 1797285058
+    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
+    "DownloadCount": 22379,
+    "LastUpdate": 1797299313
   },
   {
     "Author": "Vali",
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
-    "DownloadCount": 274,
+    "DownloadCount": 275,
     "LastUpdate": 1797285071
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12821,
+    "DownloadCount": 12822,
     "LastUpdate": 1777552378
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 403,
+    "DownloadCount": 414,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 291,
+    "DownloadCount": 301,
     "LastUpdate": 1797285039
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 101,
+    "DownloadCount": 102,
     "LastUpdate": 1797285061
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 56,
+    "DownloadCount": 59,
     "LastUpdate": 1797285048
   },
   {
@@ -531,7 +531,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
-    "DownloadCount": 20,
+    "DownloadCount": 22,
     "LastUpdate": 1797285046
   }
 ]
