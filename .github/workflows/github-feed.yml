@@ -1,0 +1,44 @@
+name: GitHub Feed to Discord
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Report everything since this time, e.g. 2026-12-14T00:00:00Z"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: github-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Post new issues and failed builds
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DISCORD_FEED_WEBHOOK: ${{ secrets.DISCORD_FEED_WEBHOOK }}
+          FEED_SINCE: ${{ inputs.since }}
+        run: python scripts/github_feed.py
