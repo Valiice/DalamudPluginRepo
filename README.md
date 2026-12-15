@@ -23,6 +23,7 @@ This is a custom plugin repository for **Dalamud**, the plugin framework for Fin
 | **Smart Expert Delivery** | **Expert delivery that keeps the gear you still need.**<br>Adds a Deliver button to the Grand Company Expert Delivery window. It hands in your gear but keeps what a lower-level job can still use, and optionally tomestone gear, melded gear and gear set pieces. Settings: /sed. | [Repo](https://github.com/Valiice/SmartExpertDelivery) |
 | **Dupe Finder** | **Find items split across your retainers and inventory.**<br>Lists items that sit in more than one stack across your retainers, saddlebag and inventory, with where each stack is and how many slots merging would free. Retainers are read when you open them at a summoning bell. Open it with /dupes. | [Repo](https://github.com/Valiice/DupeFinder) |
 | **RollCall** | **See who has not rolled on loot yet.**<br>Shows the loot timer and who has not rolled or passed yet. Opens with the loot window and at the end of a duty while you wait on others. /rollcall shows or hides it. | [Repo](https://github.com/Valiice/RollCall) |
+| **TomFoolery** | **Target everyone nearby, for Peeping Tom users to enjoy.**<br>Joke plugin. Hard-targets nearby players one after another so you show up in their Peeping Tom lists. Use /tomfoolery to open it. | [Repo](https://github.com/Valiice/TomFoolery) |
 <!--END_MARKER-->
 ---
 

@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
-    "DownloadCount": 22797,
+    "DownloadCount": 22922,
     "LastUpdate": 1797299313
   },
   {
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
-    "DownloadCount": 279,
+    "DownloadCount": 282,
     "LastUpdate": 1797285071
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12828,
+    "DownloadCount": 12831,
     "LastUpdate": 1777552378
   },
   {
@@ -254,7 +254,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1783144150,
     "ImageUrls": [],
-    "DownloadCount": 250
+    "DownloadCount": 251
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 435,
+    "DownloadCount": 437,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 334,
+    "DownloadCount": 344,
     "LastUpdate": 1797285039
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 107,
+    "DownloadCount": 110,
     "LastUpdate": 1797285061
   },
   {
@@ -533,5 +533,35 @@
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
     "DownloadCount": 24,
     "LastUpdate": 1797285046
+  },
+  {
+    "Author": "Vali",
+    "Name": "TomFoolery",
+    "InternalName": "TomFoolery",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Joke plugin. Hard-targets nearby players one after another so you show up in their Peeping Tom lists. Use /tomfoolery to open it.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Valiice/TomFoolery",
+    "Tags": [
+      "fun",
+      "joke",
+      "target"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Target everyone nearby, for Peeping Tom users to enjoy.",
+    "AcceptsFeedback": true,
+    "ImageUrls": [],
+    "Changelog": "First release.\n- New: Targets nearby players one by one so you show up in their Peeping Tom lists.\n- New: Hold time, human-like timing, range, loop and forget settings.\n- New: Counts each player once. The Log button opens a list of the last 20 players you targeted, with their world.\n- New: Clear button to forget everyone targeted so far.",
+    "DownloadLinkInstall": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1797372367
   }
 ]
