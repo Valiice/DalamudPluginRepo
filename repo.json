@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
-    "DownloadCount": 22943,
+    "DownloadCount": 22967,
     "LastUpdate": 1797299313
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.1/JobAutoSwitcher.zip",
-    "DownloadCount": 12831,
+    "DownloadCount": 12833,
     "LastUpdate": 1777552378
   },
   {
@@ -164,7 +164,7 @@
     "Author": "Vali",
     "Name": "Foxy Jumpscare",
     "InternalName": "FoxyJumpscare",
-    "AssemblyVersion": "1.4.2.0",
+    "AssemblyVersion": "1.4.3.0",
     "Description": "Triggers random fullscreen Withered Foxy jumpscares during gameplay, inspired by Five Nights at Freddy's mods.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/FoxyJumpscare",
@@ -182,17 +182,17 @@
     "CanUnloadAsync": true,
     "LoadPriority": 0,
     "Punchline": "Random FNAF-style jumpscares for FFXIV!",
-    "Changelog": "- ci: use 4-part assembly version, bump action versions",
+    "Changelog": "- Skip scheduled release for test project dependency bumps",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/FoxyJumpscare/master/images/icon.png",
     "ImageUrls": [],
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.2/FoxyJumpscare.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.2/FoxyJumpscare.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.2/FoxyJumpscare.zip",
+    "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "DownloadCount": 194,
-    "LastUpdate": 1778183802
+    "LastUpdate": 1797379048
   },
   {
     "Author": "Valiice",
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 344,
+    "DownloadCount": 345,
     "LastUpdate": 1797285039
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 110,
+    "DownloadCount": 111,
     "LastUpdate": 1797285061
   },
   {
