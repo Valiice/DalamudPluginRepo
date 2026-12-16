@@ -39,6 +39,8 @@ KAMORI_COUNTS_URL = "https://kamori.goats.dev/Plugin/DownloadCounts"
 DISCORD_MESSAGE_LIMIT = 1950  # Discord allows 2000; the rest is room for the role ping
 TRUNCATION_MARK = "..."
 CHANGE_LABEL = re.compile(r"^- (New|Improved|Fixed):", re.MULTILINE)
+# These reach players through the official Dalamud repository, so a release here is no news for them.
+OFFICIAL_REPO_PLUGINS = {"JobAutoSwitcher"}
 REQUIRED_KEYS = ["Author", "Name", "InternalName", "AssemblyVersion", "RepoUrl", "DalamudApiLevel",
                  "DownloadLinkInstall", "DownloadLinkTesting", "DownloadLinkUpdate"]
 VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+\.\d+$")
@@ -504,6 +506,14 @@ def commit_message(added: List[str], version_updates: List[str], stats_changed: 
     return msg
 
 
+def worth_announcing(plugin: dict, is_new: bool) -> bool:
+    """A new plugin, or a version whose notes name a change for players. Dependency and housekeeping releases
+    have only commit subjects as notes and stay quiet."""
+    if plugin.get("InternalName") in OFFICIAL_REPO_PLUGINS:
+        return False
+    return is_new or bool(CHANGE_LABEL.search(plugin.get("Changelog") or ""))
+
+
 def release_message(plugin: dict) -> str:
     """The Discord post for a new plugin version, with the notes cut so it fits in one message."""
     title = f"## {plugin.get('Name') or plugin['InternalName']} {plugin['AssemblyVersion']}"
@@ -594,7 +604,7 @@ def main():
         version_str, release_ok = update_plugin_releases(plugin, owner, repo)
         if version_str:
             version_updates.append(version_str)
-        if version_str or internal_name in added:
+        if (version_str or internal_name in added) and worth_announcing(plugin, internal_name in added):
             released.append(plugin)
 
         stats_updated, stats_ok = update_plugin_stats(plugin, owner, repo, kamori_counts, history_rows, snapshot_ts)

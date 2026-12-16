@@ -125,7 +125,7 @@ class ReleaseAnnouncementTests(unittest.TestCase):
 
     def apply_release(self, plugin, owner, repo):
         plugin["AssemblyVersion"] = "1.3.0.0"
-        plugin["Changelog"] = "- new thing"
+        plugin["Changelog"] = "- New: thing"
         return "Foo to v1.3.0.0", True
 
     def run_main(self, plugin, releases, env=None, post=None):
@@ -156,7 +156,7 @@ class ReleaseAnnouncementTests(unittest.TestCase):
         post = self.run_main(self.plugin(), self.apply_release)
         post.assert_called_once_with(
             self.WEBHOOK,
-            json={"content": f"## Foo Bar 1.3.0.0\n- new thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
+            json={"content": f"## Foo Bar 1.3.0.0\n- **New:** thing\n{self.LINK}", "allowed_mentions": {"parse": []}},
             timeout=up.REQUEST_TIMEOUT)
 
     def test_role_is_pinged_on_the_last_line(self):
@@ -167,6 +167,17 @@ class ReleaseAnnouncementTests(unittest.TestCase):
 
     def test_stats_only_run_posts_nothing(self):
         self.run_main(self.plugin(), lambda *args: (None, True)).assert_not_called()
+
+    def test_release_without_player_facing_notes_posts_nothing(self):
+        def housekeeping(plugin, owner, repo):
+            plugin["AssemblyVersion"] = "1.3.0.0"
+            plugin["Changelog"] = "- Bump some dependency\n- Add badge to README"
+            return "Foo to v1.3.0.0", True
+        self.run_main(self.plugin(), housekeeping).assert_not_called()
+
+    def test_official_repo_plugin_posts_nothing(self):
+        with mock.patch.object(up, "OFFICIAL_REPO_PLUGINS", {self.plugin()["InternalName"]}):
+            self.run_main(self.plugin(), self.apply_release).assert_not_called()
 
     def test_hidden_plugin_posts_nothing(self):
         self.run_main(self.plugin(IsHide=True), self.apply_release).assert_not_called()
