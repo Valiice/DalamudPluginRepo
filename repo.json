@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
-    "DownloadCount": 23333,
+    "DownloadCount": 23339,
     "LastUpdate": 1797490341
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 453,
+    "DownloadCount": 454,
     "LastUpdate": 1797285048
   },
   {
@@ -382,7 +382,7 @@
     "Author": "Vali",
     "Name": "Mit Recap",
     "InternalName": "MitRecap",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.2.0.0",
     "Description": "Records every mitigation and heal your party uses during a duty. Right-click a party member in a duty and pick Mit Recap, or type /mitrecap, to see what they pressed and when, pull by pull. Looks and reads like Death Recap, but covers the whole duty and not only deaths.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/MitRecap",
@@ -399,16 +399,16 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "See when your tanks and healers pressed their mitigations and heals.",
-    "Changelog": "- Add a website that shows a shared duty in the browser, without the game: https://valiice.github.io/MitRecap/\n- Add an Open in browser button that shows the current duty on that site in one click\n- Share codes now carry ability names, icons and cooldown lists. Codes from older versions still import in the plugin\n- Death rows name the hit that killed, not one that landed afterwards\n- Wipe mechanics that kill outright, such as Ancient Flare, are now recorded as the killing hit\n- \"nothing pressed\" is no longer shown for pulls under 15 seconds\n- The Player column is hidden when the duty has one player",
+    "Changelog": "- New: Share copies a short link. The duty is stored encrypted for 90 days.\n- New: Your last 30 duties are saved and stay after the game closes.\n- New: Tank stances and invulns always show in the recap.\n- New: A new look. Settings open from the cog, and double-clicking the header collapses the window.",
     "ImageUrls": [],
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.1.0/MitRecap.zip",
+    "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
     "DownloadCount": 60,
-    "LastUpdate": 1795134803
+    "LastUpdate": 1797501694
   },
   {
     "Author": "Vali",
