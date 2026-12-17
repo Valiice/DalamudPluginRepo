@@ -3,7 +3,7 @@
     "Author": "Vali",
     "Name": "SpotifyHonorific",
     "InternalName": "SpotifyHonorific",
-    "AssemblyVersion": "1.22.0.0",
+    "AssemblyVersion": "1.22.1.0",
     "Description": "Updates your honorific title based on your currently playing Spotify track.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/SpotifyHonorific",
@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific.",
-    "Changelog": "Your title no longer needs a Spotify login.\n- New: Offline mode reads your song straight from the Spotify app on your PC. No Spotify login or developer app needed. Your login stays saved, so you can switch back at any time.\n- New: Any player on this PC uses whatever is playing, like foobar2000, MusicBee or YouTube Music. It asks you to confirm first, since videos and streams can end up in your title.\n- New: Offline mode and Any player also work on Linux (beta).\n- New: The settings window warns you when your template uses something the selected mode cannot fill.\n- Improved: The Nearby list fills while it is open, and Queue also works for players who walked away. Queueing still needs a Spotify login.\n- Fixed: Songs from Spotify local files now update your title correctly.\n- Fixed: Two nearby players with the same name on different worlds now show as two players.\n- Fixed: Smaller fixes to the Spotify login, templates and the Glow picker.",
+    "Changelog": "Your title follows every song again.\n- Fixed: If your title only shows the song, like the \"Spotify Simple\" profile, it now changes when the next song starts. Before, it could stay on the first song until you switched modes or changed zones. This happened in every mode, not only in Offline mode.\n- Fixed: Offline mode no longer jumps back and forth when two Spotify apps are playing at the same time.\n- Fixed: A template change you had not saved yet is no longer lost when the game closes.\n- Improved: A slow or broken template can no longer freeze the game.\n- Improved: The Spotify login is safer. It only accepts the answer to the login you started.\n- Improved: Less work in the background. On Linux, Offline mode and Any player check less often while nothing is playing, and without a Spotify login nearby players are only scanned while the Nearby list is open.",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
@@ -26,13 +26,13 @@
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image3.png"
     ],
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
-    "DownloadCount": 23339,
-    "LastUpdate": 1797490341
+    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
+    "DownloadCount": 23513,
+    "LastUpdate": 1797524319
   },
   {
     "Author": "Vali",
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
-    "DownloadCount": 12871,
+    "DownloadCount": 12872,
     "LastUpdate": 1797379080
   },
   {
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
-    "DownloadCount": 213,
+    "DownloadCount": 214,
     "LastUpdate": 1797379048
   },
   {
@@ -254,7 +254,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1783144150,
     "ImageUrls": [],
-    "DownloadCount": 253
+    "DownloadCount": 254
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 454,
+    "DownloadCount": 459,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 354,
+    "DownloadCount": 357,
     "LastUpdate": 1797285039
   },
   {
@@ -407,7 +407,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
-    "DownloadCount": 60,
+    "DownloadCount": 68,
     "LastUpdate": 1797501694
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 44,
+    "DownloadCount": 45,
     "LastUpdate": 1795106430
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 115,
+    "DownloadCount": 116,
     "LastUpdate": 1797285061
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 69,
+    "DownloadCount": 70,
     "LastUpdate": 1797285048
   },
   {
@@ -531,7 +531,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
-    "DownloadCount": 26,
+    "DownloadCount": 27,
     "LastUpdate": 1797285046
   },
   {
@@ -561,7 +561,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
-    "DownloadCount": 7,
+    "DownloadCount": 8,
     "LastUpdate": 1797372367
   }
 ]
