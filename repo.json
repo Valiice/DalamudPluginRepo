@@ -3,7 +3,7 @@
     "Author": "Vali",
     "Name": "SpotifyHonorific",
     "InternalName": "SpotifyHonorific",
-    "AssemblyVersion": "1.21.1.0",
+    "AssemblyVersion": "1.22.0.0",
     "Description": "Updates your honorific title based on your currently playing Spotify track.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/SpotifyHonorific",
@@ -18,7 +18,7 @@
     "CanUnloadAsync": false,
     "LoadPriority": 0,
     "Punchline": "Your Spotify song as an honorific.",
-    "Changelog": "- Fixed: Spotify login now works on Linux setups where the browser does not open or the page after login does not load. While the login is waiting you can copy the login link, then paste the address your browser ended on to finish.\n- Improved: The login now waits up to 5 minutes instead of 1, and can be cancelled.",
+    "Changelog": "Your title no longer needs a Spotify login.\n- New: Offline mode reads your song straight from the Spotify app on your PC. No Spotify login or developer app needed. Your login stays saved, so you can switch back at any time.\n- New: Any player on this PC uses whatever is playing, like foobar2000, MusicBee or YouTube Music. It asks you to confirm first, since videos and streams can end up in your title.\n- New: Offline mode and Any player also work on Linux (beta).\n- New: The settings window warns you when your template uses something the selected mode cannot fill.\n- Improved: The Nearby list fills while it is open, and Queue also works for players who walked away. Queueing still needs a Spotify login.\n- Fixed: Songs from Spotify local files now update your title correctly.\n- Fixed: Two nearby players with the same name on different worlds now show as two players.\n- Fixed: Smaller fixes to the Spotify login, templates and the Glow picker.",
     "IconUrl": "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/icon.png",
     "ImageUrls": [
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image1.png",
@@ -26,13 +26,13 @@
       "https://raw.githubusercontent.com/Valiice/SpotifyHonorific/master/images/image3.png"
     ],
     "AcceptsFeedback": false,
-    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
+    "DownloadLinkInstall": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.21.1/SpotifyHonorific.zip",
-    "DownloadCount": 23086,
-    "LastUpdate": 1797299313
+    "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.0/SpotifyHonorific.zip",
+    "DownloadCount": 23222,
+    "LastUpdate": 1797490341
   },
   {
     "Author": "Vali",
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
-    "DownloadCount": 284,
+    "DownloadCount": 289,
     "LastUpdate": 1797285071
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
-    "DownloadCount": 12852,
+    "DownloadCount": 12870,
     "LastUpdate": 1797379080
   },
   {
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
-    "DownloadCount": 210,
+    "DownloadCount": 213,
     "LastUpdate": 1797379048
   },
   {
@@ -254,7 +254,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1783144150,
     "ImageUrls": [],
-    "DownloadCount": 252
+    "DownloadCount": 253
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 444,
+    "DownloadCount": 452,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 350,
+    "DownloadCount": 353,
     "LastUpdate": 1797285039
   },
   {
@@ -375,7 +375,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
-    "DownloadCount": 58,
+    "DownloadCount": 59,
     "LastUpdate": 1791587923
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 66,
+    "DownloadCount": 69,
     "LastUpdate": 1797285048
   },
   {
@@ -561,7 +561,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
-    "DownloadCount": 6,
+    "DownloadCount": 7,
     "LastUpdate": 1797372367
   }
 ]
