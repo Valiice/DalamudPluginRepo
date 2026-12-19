@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24080,
+    "DownloadCount": 24322,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
-    "DownloadCount": 12886,
+    "DownloadCount": 12898,
     "LastUpdate": 1797379080
   },
   {
@@ -157,7 +157,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.2.2/RetainerInventoryPrice.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.2.2/RetainerInventoryPrice.zip",
-    "DownloadCount": 219,
+    "DownloadCount": 220,
     "LastUpdate": 1790330480
   },
   {
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
-    "DownloadCount": 214,
+    "DownloadCount": 217,
     "LastUpdate": 1797379048
   },
   {
@@ -254,7 +254,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1783144150,
     "ImageUrls": [],
-    "DownloadCount": 255
+    "DownloadCount": 258
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 462,
+    "DownloadCount": 468,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 366,
+    "DownloadCount": 371,
     "LastUpdate": 1797285039
   },
   {
@@ -407,7 +407,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
-    "DownloadCount": 70,
+    "DownloadCount": 73,
     "LastUpdate": 1797501694
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 45,
+    "DownloadCount": 46,
     "LastUpdate": 1795106430
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 119,
+    "DownloadCount": 122,
     "LastUpdate": 1797285061
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 72,
+    "DownloadCount": 75,
     "LastUpdate": 1797285048
   },
   {
@@ -531,7 +531,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
-    "DownloadCount": 27,
+    "DownloadCount": 28,
     "LastUpdate": 1797285046
   },
   {
@@ -561,7 +561,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
-    "DownloadCount": 8,
+    "DownloadCount": 9,
     "LastUpdate": 1797372367
   }
 ]
