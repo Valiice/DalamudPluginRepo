@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24562,
+    "DownloadCount": 24585,
     "LastUpdate": 1797524319
   },
   {
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
-    "DownloadCount": 291,
+    "DownloadCount": 292,
     "LastUpdate": 1797285071
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.2/JobAutoSwitcher.zip",
-    "DownloadCount": 12931,
+    "DownloadCount": 12932,
     "LastUpdate": 1797379080
   },
   {
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.4.3/FoxyJumpscare.zip",
-    "DownloadCount": 219,
+    "DownloadCount": 220,
     "LastUpdate": 1797379048
   },
   {
@@ -284,7 +284,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1795851468,
     "ImageUrls": [],
-    "DownloadCount": 146
+    "DownloadCount": 147
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 478,
+    "DownloadCount": 479,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 378,
+    "DownloadCount": 381,
     "LastUpdate": 1797285039
   },
   {
@@ -407,7 +407,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/MitRecap/releases/download/v1.2.0/MitRecap.zip",
-    "DownloadCount": 76,
+    "DownloadCount": 77,
     "LastUpdate": 1797501694
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 127,
+    "DownloadCount": 128,
     "LastUpdate": 1797285061
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 78,
+    "DownloadCount": 79,
     "LastUpdate": 1797285048
   },
   {
@@ -531,7 +531,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RollCall/releases/download/v1.2.0/RollCall.zip",
-    "DownloadCount": 30,
+    "DownloadCount": 31,
     "LastUpdate": 1797285046
   },
   {
@@ -561,7 +561,33 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
-    "DownloadCount": 11,
+    "DownloadCount": 13,
     "LastUpdate": 1797372367
+  },
+  {
+    "Author": "Vali",
+    "Name": "Chatterbox",
+    "InternalName": "Chatterbox",
+    "AssemblyVersion": "1.1.0.0",
+    "Description": "Replaces the game's dialogue box with a cozy one that types each line letter by letter, with a babble voice that fits the speaker. Bring your own box art, fonts and sounds through the skin folder. Settings open with /chatterbox.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Valiice/Chatterbox",
+    "Tags": [],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Cozy typewriter dialogue boxes with babble voices.",
+    "AcceptsFeedback": true,
+    "ImageUrls": [],
+    "Changelog": "- New: The name, text and arrow snap to the exact middle of the box in the layout editor.",
+    "DownloadLinkInstall": "https://github.com/Valiice/Chatterbox/releases/download/v1.1.0/Chatterbox.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.1.0/Chatterbox.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.1.0/Chatterbox.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1797846543
   }
 ]

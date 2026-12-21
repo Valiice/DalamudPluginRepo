@@ -24,6 +24,7 @@ This is a custom plugin repository for **Dalamud**, the plugin framework for Fin
 | **Dupe Finder** | **Find items split across your retainers and inventory.**<br>Lists items that sit in more than one stack across your retainers, saddlebag and inventory, with where each stack is and how many slots merging would free. Retainers are read when you open them at a summoning bell. Open it with /dupes. | [Repo](https://github.com/Valiice/DupeFinder) |
 | **RollCall** | **See who has not rolled on loot yet.**<br>Shows the loot timer and who has not rolled or passed yet. Opens with the loot window and at the end of a duty while you wait on others. /rollcall shows or hides it. | [Repo](https://github.com/Valiice/RollCall) |
 | **TomFoolery** | **Target everyone nearby, for Peeping Tom users to enjoy.**<br>Joke plugin. Hard-targets nearby players one after another so you show up in their Peeping Tom lists. Use /tomfoolery to open it. | [Repo](https://github.com/Valiice/TomFoolery) |
+| **Chatterbox** | **Cozy typewriter dialogue boxes with babble voices.**<br>Replaces the game's dialogue box with a cozy one that types each line letter by letter, with a babble voice that fits the speaker. Bring your own box art, fonts and sounds through the skin folder. Settings open with /chatterbox. | [Repo](https://github.com/Valiice/Chatterbox) |
 <!--END_MARKER-->
 ---
 
