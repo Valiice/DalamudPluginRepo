@@ -568,7 +568,7 @@
     "Author": "Vali",
     "Name": "Chatterbox",
     "InternalName": "Chatterbox",
-    "AssemblyVersion": "1.2.0.0",
+    "AssemblyVersion": "1.2.1.0",
     "Description": "Replaces the game's dialogue box with a cozy one that types each line letter by letter, with a babble voice that fits the speaker. Bring your own box art, fonts and sounds through the skin folder. Settings open with /chatterbox.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/Chatterbox",
@@ -581,13 +581,13 @@
     "Punchline": "Cozy typewriter dialogue boxes with babble voices.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: Sliders for the size of the box and the text. Hover them to see an example.\n- New: An option to match the game's own UI size.\n- Improved: The box no longer gets huge on ultrawide screens.",
-    "DownloadLinkInstall": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.0/Chatterbox.zip",
+    "Changelog": "- Improved: The text is now centred in the box, with the same space on the left and right at any text size.\n- Fixed: Big text no longer runs into the arrow.",
+    "DownloadLinkInstall": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.1/Chatterbox.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.0/Chatterbox.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.0/Chatterbox.zip",
-    "DownloadCount": 9,
-    "LastUpdate": 1797847960
+    "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.1/Chatterbox.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.2.1/Chatterbox.zip",
+    "DownloadCount": 14,
+    "LastUpdate": 1797848683
   }
 ]
