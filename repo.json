@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24660,
+    "DownloadCount": 24702,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 12954,
+    "DownloadCount": 12957,
     "LastUpdate": 1797852233
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 484,
+    "DownloadCount": 485,
     "LastUpdate": 1797285048
   },
   {
@@ -375,7 +375,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
-    "DownloadCount": 62,
+    "DownloadCount": 63,
     "LastUpdate": 1791587923
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 51,
+    "DownloadCount": 52,
     "LastUpdate": 1795106430
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 130,
+    "DownloadCount": 132,
     "LastUpdate": 1797285061
   },
   {
@@ -568,7 +568,7 @@
     "Author": "Vali",
     "Name": "Chatterbox",
     "InternalName": "Chatterbox",
-    "AssemblyVersion": "1.3.0.0",
+    "AssemblyVersion": "1.3.1.0",
     "Description": "Replaces the game's dialogue box with a cozy one that types each line letter by letter, with a babble voice that fits the speaker. Bring your own box art, fonts and sounds through the skin folder. Settings open with /chatterbox.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/Chatterbox",
@@ -591,14 +591,14 @@
       "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/boxes.png",
       "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/settings.png"
     ],
-    "Changelog": "- New: Move the box with the Left / right and Up / down sliders.\n- New: Show whole lines at once, without the typing.\n- New: The plain box can be used for cutscenes only, and follows your text and name colours.\n- Improved: The babble follows the game's master volume and mute.\n- Improved: Story characters keep their own voice when you play in Japanese, German or French.\n- Fixed: Letters and symbols missing from a font are now shown in the game's font, so Japanese text is readable.\n- Fixed: The game's own box could flash for a moment when a conversation started.\n- Fixed: Closing the window while editing a layout left the editor on screen.\n- Fixed: Unplugging your headphones in the middle of a line could cause errors.\n- Fixed: Clicking keeps working when a game patch moves things around.",
-    "DownloadLinkInstall": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.0/Chatterbox.zip",
+    "Changelog": "- Fixed: With the TextAdvance plugin on, the game's own box stayed for lines that cannot be skipped, such as in Main Scenario roulette.",
+    "DownloadLinkInstall": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.0/Chatterbox.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.0/Chatterbox.zip",
-    "DownloadCount": 35,
-    "LastUpdate": 1797901311,
+    "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
+    "DownloadCount": 38,
+    "LastUpdate": 1797984962,
     "IconUrl": "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/icon.png"
   }
 ]
