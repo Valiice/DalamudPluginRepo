@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24833,
+    "DownloadCount": 24847,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 12994,
+    "DownloadCount": 13002,
     "LastUpdate": 1797852233
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 492,
+    "DownloadCount": 494,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 386,
+    "DownloadCount": 388,
     "LastUpdate": 1797285039
   },
   {
@@ -561,7 +561,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/TomFoolery/releases/download/v1.0.0/TomFoolery.zip",
-    "DownloadCount": 18,
+    "DownloadCount": 19,
     "LastUpdate": 1797372367
   },
   {
@@ -597,7 +597,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
-    "DownloadCount": 54,
+    "DownloadCount": 55,
     "LastUpdate": 1797984962,
     "IconUrl": "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/icon.png"
   },
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.0.1.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "First release, in beta.\n- New: Shows your next step for every relic weapon, from Zodiac to Phantom, based on what you own.\n- New: Shows where to get each item, what it costs and how many runs are left.\n- New: Estimates how long a step and the whole relic will take, at your own pace and as fast as possible.\n- New: A Buy ahead tab shows what you can already buy or save for.\n- New: Click a place to teleport there.\n- New: Watch a FATE and get a message when it starts. With Sonar this works for other zones and worlds too.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
+    "Changelog": "- New: Things you did before installing are now ticked off where the game remembers them: relic quests, their duties, handed-in items and finished Zodiac books.\n- New: Shows the exact aetheric density for the Complete Anima weapon.\n- New: Tick boxes for steps, quests and duties, so you can check things off yourself.\n- New: Zodiac books show where each FATE is and if another FATE has to be done first.\n- Improved: Clearer notes on when to wear the relic and when to keep it in your bags.\n- Improved: The window opens without a hitch the first time.\n- Fixed: Duties now also count for relics you do not have selected.\n- Fixed: A mistyped number can be corrected after the step is done.\n- Fixed: Wrong tooltips on quest items and map pins.\n- Fixed: Several wrong locations and notes.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
-    "DownloadCount": 0,
-    "LastUpdate": 1798206671
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
+    "DownloadCount": 7,
+    "LastUpdate": 1798240920
   }
 ]
