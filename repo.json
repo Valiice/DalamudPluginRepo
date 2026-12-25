@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24831,
+    "DownloadCount": 24833,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 12991,
+    "DownloadCount": 12994,
     "LastUpdate": 1797852233
   },
   {
@@ -375,7 +375,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chaperone/releases/download/v1.0.0/Chaperone.zip",
-    "DownloadCount": 64,
+    "DownloadCount": 65,
     "LastUpdate": 1791587923
   },
   {
@@ -600,5 +600,40 @@
     "DownloadCount": 54,
     "LastUpdate": 1797984962,
     "IconUrl": "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/icon.png"
+  },
+  {
+    "Author": "Vali",
+    "Name": "RelicRoute",
+    "InternalName": "RelicRoute",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Valiice/RelicRoute",
+    "Tags": [
+      "relic",
+      "zodiac",
+      "anima",
+      "eureka",
+      "bozja",
+      "manderville",
+      "phantom",
+      "fate"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
+    "AcceptsFeedback": true,
+    "ImageUrls": [],
+    "Changelog": "First release, in beta.\n- New: Shows your next step for every relic weapon, from Zodiac to Phantom, based on what you own.\n- New: Shows where to get each item, what it costs and how many runs are left.\n- New: Estimates how long a step and the whole relic will take, at your own pace and as fast as possible.\n- New: A Buy ahead tab shows what you can already buy or save for.\n- New: Click a place to teleport there.\n- New: Watch a FATE and get a message when it starts. With Sonar this works for other zones and worlds too.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.0/RelicRoute.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1798206671
   }
 ]
