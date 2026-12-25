@@ -25,6 +25,7 @@ This is a custom plugin repository for **Dalamud**, the plugin framework for Fin
 | **RollCall** | **See who has not rolled on loot yet.**<br>Shows the loot timer and who has not rolled or passed yet. Opens with the loot window and at the end of a duty while you wait on others. /rollcall shows or hides it. | [Repo](https://github.com/Valiice/RollCall) |
 | **TomFoolery** | **Target everyone nearby, for Peeping Tom users to enjoy.**<br>Joke plugin. Hard-targets nearby players one after another so you show up in their Peeping Tom lists. Use /tomfoolery to open it. | [Repo](https://github.com/Valiice/TomFoolery) |
 | **Chatterbox** | **Cozy typewriter dialogue boxes with babble voices.**<br>Replaces the game's dialogue box with a cozy one that types each line letter by letter, with a babble voice that fits the speaker. Bring your own box art, fonts and sounds through the skin folder. Settings open with /chatterbox. | [Repo](https://github.com/Valiice/Chatterbox) |
+| **RelicRoute** | **Every relic weapon step in one window, with what to buy, farm and where to go.**<br>Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord. | [Repo](https://github.com/Valiice/RelicRoute) |
 <!--END_MARKER-->
 ---
 
