@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24859,
+    "DownloadCount": 24865,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13005,
+    "DownloadCount": 13009,
     "LastUpdate": 1797852233
   },
   {
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.6.0",
+    "AssemblyVersion": "1.0.7.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- Improved: Steps now name the exact weapon to equip, like \"Equip Cronus\", and show which weapon you are working towards.\n- Improved: Clearer notes on which weapon to wear for the Anima steps and the first Zodiac step.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
+    "Changelog": "- New: \"Start here\" shows which quest to take first and where.\n- New: \"Equip now\" puts your relic on with one click.\n- New: A warning to take your materia out before you hand in a weapon.\n- Improved: Shorter texts, with extra tips under \"Good to know\".\n- Improved: FATE pins take you to the aetheryte closest to most FATEs.\n- Fixed: Anima steps no longer skip the talks between dungeons.\n- Fixed: Paladins are now told when they need both sword and shield.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
-    "DownloadCount": 27,
-    "LastUpdate": 1798256614
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
+    "DownloadCount": 32,
+    "LastUpdate": 1798264978
   }
 ]
