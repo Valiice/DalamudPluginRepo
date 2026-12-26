@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24857,
+    "DownloadCount": 24859,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13004,
+    "DownloadCount": 13005,
     "LastUpdate": 1797852233
   },
   {
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.5.0",
+    "AssemblyVersion": "1.0.6.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: If a duty for your current step is still locked, you see which quest opens it, how many quests are left and where the next one starts.\n- New: Relic quests, like the Hildibrand ones for Manderville, show how many quests come before them and which one is next.\n- New: Buy ahead shows when you can also buy an item with another currency, so you do not buy it twice.\n- Improved: The Novus step says how much materia of each grade to buy.\n- Improved: The Grand Company rank is only mentioned if yours is too low.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.5/RelicRoute.zip",
+    "Changelog": "- Improved: Steps now name the exact weapon to equip, like \"Equip Cronus\", and show which weapon you are working towards.\n- Improved: Clearer notes on which weapon to wear for the Anima steps and the first Zodiac step.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.5/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.5/RelicRoute.zip",
-    "DownloadCount": 23,
-    "LastUpdate": 1798252645
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.6/RelicRoute.zip",
+    "DownloadCount": 27,
+    "LastUpdate": 1798256614
   }
 ]
