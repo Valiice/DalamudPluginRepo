@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24854,
+    "DownloadCount": 24857,
     "LastUpdate": 1797524319
   },
   {
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.3.0",
+    "AssemblyVersion": "1.0.4.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: Icons for jobs and relic weapons.\n- Improved: Jobs are sorted by role.\n- Improved: The chat message for relic progress is easier to read.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.3/RelicRoute.zip",
+    "Changelog": "- New: Items on your retainers and in your saddlebag count too, and you see where they are.\n- New: For things you trade for, like Crystal Sand, you see exactly what to buy, how many and from whom. What you already have is subtracted.\n- Improved: Buy ahead names the seller and the rank you need.\n- Improved: Whole route also shows what you already have, in green.\n- Fixed: Materials you turned in for one job no longer count for another job.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.4/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.3/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.3/RelicRoute.zip",
-    "DownloadCount": 16,
-    "LastUpdate": 1798249147
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.4/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.4/RelicRoute.zip",
+    "DownloadCount": 19,
+    "LastUpdate": 1798251326
   }
 ]
