@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24847,
+    "DownloadCount": 24853,
     "LastUpdate": 1797524319
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13002,
+    "DownloadCount": 13004,
     "LastUpdate": 1797852233
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 494,
+    "DownloadCount": 495,
     "LastUpdate": 1797285048
   },
   {
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.1.0",
+    "AssemblyVersion": "1.0.2.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: Things you did before installing are now ticked off where the game remembers them: relic quests, their duties, handed-in items and finished Zodiac books.\n- New: Shows the exact aetheric density for the Complete Anima weapon.\n- New: Tick boxes for steps, quests and duties, so you can check things off yourself.\n- New: Zodiac books show where each FATE is and if another FATE has to be done first.\n- Improved: Clearer notes on when to wear the relic and when to keep it in your bags.\n- Improved: The window opens without a hitch the first time.\n- Fixed: Duties now also count for relics you do not have selected.\n- Fixed: A mistyped number can be corrected after the step is done.\n- Fixed: Wrong tooltips on quest items and map pins.\n- Fixed: Several wrong locations and notes.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
+    "Changelog": "- New: The leves in Zodiac books show which Grand Company they belong to. You can take them from any company, not only your own.\n- Improved: Duties that give the same amount are now one line under \"Other ways\". Click it to see them all.\n- Improved: The Zodiac book step says which Grand Company rank you need for the leves.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.2/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.1/RelicRoute.zip",
-    "DownloadCount": 7,
-    "LastUpdate": 1798240920
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.2/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.2/RelicRoute.zip",
+    "DownloadCount": 12,
+    "LastUpdate": 1798246881
   }
 ]
