@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.1/SpotifyHonorific.zip",
-    "DownloadCount": 24977,
+    "DownloadCount": 24988,
     "LastUpdate": 1797524319
   },
   {
@@ -92,7 +92,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DiscordChatWebhook/releases/download/v1.4.0/DiscordChatWebhook.zip",
-    "DownloadCount": 299,
+    "DownloadCount": 300,
     "LastUpdate": 1797285071
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13063,
+    "DownloadCount": 13064,
     "LastUpdate": 1797852233
   },
   {
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 501,
+    "DownloadCount": 503,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 398,
+    "DownloadCount": 399,
     "LastUpdate": 1797285039
   },
   {
@@ -438,7 +438,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/ReportHelper/releases/download/v1.0.0/ReportHelper.zip",
-    "DownloadCount": 57,
+    "DownloadCount": 58,
     "LastUpdate": 1795106430
   },
   {
@@ -469,7 +469,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SmartExpertDelivery/releases/download/v1.5.0/SmartExpertDelivery.zip",
-    "DownloadCount": 140,
+    "DownloadCount": 141,
     "LastUpdate": 1797285061
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 85,
+    "DownloadCount": 86,
     "LastUpdate": 1797285048
   },
   {
@@ -597,7 +597,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
-    "DownloadCount": 60,
+    "DownloadCount": 61,
     "LastUpdate": 1797984962,
     "IconUrl": "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/icon.png"
   },
@@ -605,7 +605,7 @@
     "Author": "Vali",
     "Name": "RelicRoute",
     "InternalName": "RelicRoute",
-    "AssemblyVersion": "1.0.7.0",
+    "AssemblyVersion": "1.0.8.0",
     "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/RelicRoute",
@@ -627,13 +627,13 @@
     "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: \"Start here\" shows which quest to take first and where.\n- New: \"Equip now\" puts your relic on with one click.\n- New: A warning to take your materia out before you hand in a weapon.\n- Improved: Shorter texts, with extra tips under \"Good to know\".\n- Improved: FATE pins take you to the aetheryte closest to most FATEs.\n- Fixed: Anima steps no longer skip the talks between dungeons.\n- Fixed: Paladins are now told when they need both sword and shield.",
-    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
+    "Changelog": "- New: \"Show all\" on the Whole route page lists every dungeon, trial and book in a step, with the finished ones in green.",
+    "DownloadLinkInstall": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.8/RelicRoute.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.7/RelicRoute.zip",
-    "DownloadCount": 47,
-    "LastUpdate": 1798264978
+    "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.8/RelicRoute.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.8/RelicRoute.zip",
+    "DownloadCount": 48,
+    "LastUpdate": 1798481837
   }
 ]
