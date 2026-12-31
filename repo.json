@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
-    "DownloadCount": 25182,
+    "DownloadCount": 25524,
     "LastUpdate": 1798708469
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13119,
+    "DownloadCount": 13123,
     "LastUpdate": 1797852233
   },
   {
@@ -157,7 +157,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.3.0/RetainerInventoryPrice.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RetainerInventoryPrice/releases/download/v1.3.0/RetainerInventoryPrice.zip",
-    "DownloadCount": 266,
+    "DownloadCount": 269,
     "LastUpdate": 1798535123
   },
   {
@@ -191,7 +191,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.5.0/FoxyJumpscare.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/FoxyJumpscare/releases/download/v1.5.0/FoxyJumpscare.zip",
-    "DownloadCount": 247,
+    "DownloadCount": 249,
     "LastUpdate": 1798488215
   },
   {
@@ -284,7 +284,7 @@
     "AcceptsFeedback": false,
     "LastUpdate": 1795851468,
     "ImageUrls": [],
-    "DownloadCount": 157
+    "DownloadCount": 158
   },
   {
     "Author": "Vali",
@@ -314,7 +314,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/PlatePeek/releases/download/v1.4.0/PlatePeek.zip",
-    "DownloadCount": 512,
+    "DownloadCount": 513,
     "LastUpdate": 1797285048
   },
   {
@@ -345,7 +345,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Culprit/releases/download/v1.2.0/Culprit.zip",
-    "DownloadCount": 409,
+    "DownloadCount": 410,
     "LastUpdate": 1797285039
   },
   {
@@ -597,7 +597,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/Chatterbox/releases/download/v1.3.1/Chatterbox.zip",
-    "DownloadCount": 64,
+    "DownloadCount": 65,
     "LastUpdate": 1797984962,
     "IconUrl": "https://raw.githubusercontent.com/Valiice/Chatterbox/main/images/icon.png"
   },
@@ -633,7 +633,38 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.11/RelicRoute.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/RelicRoute/releases/download/v1.0.11/RelicRoute.zip",
-    "DownloadCount": 95,
+    "DownloadCount": 97,
     "LastUpdate": 1798663587
+  },
+  {
+    "Author": "Vali",
+    "Name": "QuickFriends",
+    "InternalName": "QuickFriends",
+    "AssemblyVersion": "1.0.0.0",
+    "Description": "In beta. Loads your whole friend list at once, looks up friends with an unknown status, and adds search, sorting, notes and name colors. Party, player search and your online status are in the same window. Press your usual Social key or type /quickfriends.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Valiice/QuickFriends",
+    "Tags": [
+      "friends",
+      "friend list",
+      "social",
+      "notes"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "A faster friend list with search, notes and name colors.",
+    "AcceptsFeedback": true,
+    "ImageUrls": [],
+    "Changelog": "First release, in beta.\n- New: Your whole friend list loads at once instead of ten friends at a time.\n- New: Friends with an unknown status are looked up when you open the list. You can also check one friend, or everyone on another world.\n- New: See right away who is online on another world, and which one.\n- New: Search, sort and filter your friends in a window that opens with the key you already use for the game's Social window.\n- New: Right click anyone for the same menu as in the game's own list, including what your other plugins add there.\n- New: Write notes and pick name colors for friends. They show in the game's friend list too.\n- New: A Party tab with everyone's job, level and location, and buttons to sort, promote, kick, leave, disband and convert.\n- New: A Search tab that finds players by name, job, level, location, status, company or language.\n- New: Change your online status, languages and search comment at the top of the window.",
+    "DownloadLinkInstall": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "DownloadLinkTesting": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
+    "DownloadCount": 0,
+    "LastUpdate": 1798746853
   }
 ]
