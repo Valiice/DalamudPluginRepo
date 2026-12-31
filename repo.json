@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
-    "DownloadCount": 25524,
+    "DownloadCount": 25536,
     "LastUpdate": 1798708469
   },
   {
@@ -124,7 +124,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/JobAutoSwitcher/releases/download/v1.3.3/JobAutoSwitcher.zip",
-    "DownloadCount": 13123,
+    "DownloadCount": 13124,
     "LastUpdate": 1797852233
   },
   {
@@ -640,7 +640,7 @@
     "Author": "Vali",
     "Name": "QuickFriends",
     "InternalName": "QuickFriends",
-    "AssemblyVersion": "1.0.0.0",
+    "AssemblyVersion": "1.0.1.0",
     "Description": "In beta. Loads your whole friend list at once, looks up friends with an unknown status, and adds search, sorting, notes and name colors. Party, player search and your online status are in the same window. Press your usual Social key or type /quickfriends.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/QuickFriends",
@@ -658,13 +658,13 @@
     "Punchline": "A faster friend list with search, notes and name colors.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "First release, in beta.\n- New: Your whole friend list loads at once instead of ten friends at a time.\n- New: Friends with an unknown status are looked up when you open the list. You can also check one friend, or everyone on another world.\n- New: See right away who is online on another world, and which one.\n- New: Search, sort and filter your friends in a window that opens with the key you already use for the game's Social window.\n- New: Right click anyone for the same menu as in the game's own list, including what your other plugins add there.\n- New: Write notes and pick name colors for friends. They show in the game's friend list too.\n- New: A Party tab with everyone's job, level and location, and buttons to sort, promote, kick, leave, disband and convert.\n- New: A Search tab that finds players by name, job, level, location, status, company or language.\n- New: Change your online status, languages and search comment at the top of the window.",
-    "DownloadLinkInstall": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
+    "Changelog": "- New: Friends show their level next to their job.\n- Improved: Cleaner, more consistent layout.\n- Fixed: Right clicking a name no longer plays an extra sound.\n- Fixed: Your own status now shows correctly in a party.\n- Fixed: Party buttons that can't do anything are now off or hidden.",
+    "DownloadLinkInstall": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.1/QuickFriends.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.0/QuickFriends.zip",
-    "DownloadCount": 0,
-    "LastUpdate": 1798746853
+    "DownloadLinkTesting": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.1/QuickFriends.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/QuickFriends/releases/download/v1.0.1/QuickFriends.zip",
+    "DownloadCount": 5,
+    "LastUpdate": 1798748734
   }
 ]
