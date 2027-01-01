@@ -31,7 +31,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/SpotifyHonorific/releases/download/v1.22.2/SpotifyHonorific.zip",
-    "DownloadCount": 25848,
+    "DownloadCount": 25850,
     "LastUpdate": 1798708469
   },
   {
@@ -500,7 +500,7 @@
     "IsTestingExclusive": false,
     "DownloadLinkTesting": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
     "DownloadLinkUpdate": "https://github.com/Valiice/DupeFinder/releases/download/v1.1.0/DupeFinder.zip",
-    "DownloadCount": 91,
+    "DownloadCount": 92,
     "LastUpdate": 1797285048
   },
   {
@@ -640,7 +640,7 @@
     "Author": "Vali",
     "Name": "QuickFriends",
     "InternalName": "QuickFriends",
-    "AssemblyVersion": "1.1.0.0",
+    "AssemblyVersion": "1.1.1.0",
     "Description": "In beta. Loads your whole friend list at once, looks up friends with an unknown status, and adds search, sorting, notes and name colors. Party, player search and your online status are in the same window. Press your usual Social key or type /quickfriends.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Valiice/QuickFriends",
@@ -658,13 +658,13 @@
     "Punchline": "A faster friend list with search, notes and name colors.",
     "AcceptsFeedback": true,
     "ImageUrls": [],
-    "Changelog": "- New: See when offline friends were last online.\n- New: Optional check of all friends every 30 minutes, also with the window closed.\n- New: Show friends in your groups first.\n- New: See and search old names of friends, if you use PlayerTrack.\n- Improved: Friends in your groups are checked first.",
-    "DownloadLinkInstall": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.0/QuickFriends.zip",
+    "Changelog": "- Fixed: Right click menu entries did nothing with Gaolbreak installed.\n- Fixed: Your friends disappeared from the list inside cross-world duties.",
+    "DownloadLinkInstall": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.1/QuickFriends.zip",
     "IsHide": false,
     "IsTestingExclusive": false,
-    "DownloadLinkTesting": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.0/QuickFriends.zip",
-    "DownloadLinkUpdate": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.0/QuickFriends.zip",
+    "DownloadLinkTesting": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.1/QuickFriends.zip",
+    "DownloadLinkUpdate": "https://github.com/Valiice/QuickFriends/releases/download/v1.1.1/QuickFriends.zip",
     "DownloadCount": 30,
-    "LastUpdate": 1798759915
+    "LastUpdate": 1798803079
   }
 ]
